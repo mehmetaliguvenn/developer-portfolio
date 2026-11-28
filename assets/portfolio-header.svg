@@ -1,28 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" fill="none" role="img" aria-labelledby="title description">
-  <title id="title">Mehmet Ali Güven — Software Developer</title>
-  <desc id="description">Web, Android and thoughtful interface design. A navy portfolio cover with blue accents and a geometric MG monogram.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Mehmet Ali Güven — Yazılım Geliştirici / Software Developer</title>
+  <desc id="description">Web, Android, arayüz ve gerçek zamanlı sistemler. Web, Android, interface design and real-time systems.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#0D182B"/><stop offset="1" stop-color="#080F1C"/></linearGradient>
-    <linearGradient id="mark" x1="874" y1="65" x2="1140" y2="271" gradientUnits="userSpaceOnUse"><stop stop-color="#273F60"/><stop offset="1" stop-color="#14233B"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#0D182B"/><stop offset="1" stop-color="#080F1C"/></linearGradient>
+    <linearGradient id="mark" x1="874" y1="65" x2="1140" y2="296" gradientUnits="userSpaceOnUse"><stop stop-color="#273F60"/><stop offset="1" stop-color="#14233B"/></linearGradient>
   </defs>
-  <rect x=".5" y=".5" width="1199" height="329" rx="22" fill="url(#bg)" stroke="#20314A"/>
-  <path d="M820 1V329M880 1V329M940 1V329M1000 1V329M1060 1V329M1120 1V329M1180 1V329M820 45H1199M820 105H1199M820 165H1199M820 225H1199M820 285H1199" stroke="#8BAFDC" stroke-opacity=".045"/>
-  <rect x="52" y="48" width="32" height="3" rx="1.5" fill="#55B6FF"/>
-  <text x="96" y="54" fill="#8EA7C9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" letter-spacing="3">SOFTWARE DEVELOPMENT PORTFOLIO</text>
-  <text x="50" y="137" fill="#F1F6FF" font-family="Arial, Helvetica, sans-serif" font-size="61" font-weight="700" letter-spacing="-2">Mehmet Ali Güven</text>
-  <text x="53" y="184" fill="#86CAFF" font-family="Arial, Helvetica, sans-serif" font-size="25">Software Developer</text>
-  <text x="53" y="227" fill="#A6B6CE" font-family="Arial, Helvetica, sans-serif" font-size="17">Thoughtful interfaces. Connected experiences.</text>
-  <path d="M53 264H746" stroke="#24344D"/>
-  <text x="53" y="295" fill="#AFBED5" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">WEB</text>
-  <circle cx="109" cy="290" r="2" fill="#55B6FF"/>
-  <text x="131" y="295" fill="#AFBED5" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">ANDROID</text>
-  <circle cx="225" cy="290" r="2" fill="#55B6FF"/>
-  <text x="247" y="295" fill="#AFBED5" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">UI / UX</text>
-  <circle cx="327" cy="290" r="2" fill="#55B6FF"/>
-  <text x="349" y="295" fill="#AFBED5" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">REALTIME SYSTEMS</text>
-  <rect x="876" y="65" width="258" height="204" rx="20" fill="url(#mark)" stroke="#3B5475" stroke-opacity=".55"/>
-  <rect x="895" y="85" width="8" height="8" rx="2" fill="#66C4FF"/>
-  <path d="M925 217V126L963 170L1001 126V217" stroke="#B8D9FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M1101 141C1089 126 1069 125 1053 138C1037 151 1037 190 1052 204C1067 218 1089 217 1101 205V176H1075" stroke="#65BBFB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M896 247H1114" stroke="#395575"/>
+  <rect x=".5" y=".5" width="1199" height="359" rx="22" fill="url(#bg)" stroke="#20314A"/>
+  <path d="M820 1V359M880 1V359M940 1V359M1000 1V359M1060 1V359M1120 1V359M1180 1V359M820 45H1199M820 105H1199M820 165H1199M820 225H1199M820 285H1199M820 345H1199" stroke="#8BAFDC" stroke-opacity=".045"/>
+  <rect x="52" y="43" width="32" height="3" rx="1.5" fill="#55B6FF"/>
+  <text x="96" y="49" fill="#A9BFDD" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="2">YAZILIM GELİŞTİRME PORTFÖYÜ</text>
+  <text x="96" y="68" fill="#7894B9" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="600" letter-spacing="1.7">SOFTWARE DEVELOPMENT PORTFOLIO</text>
+  <text x="50" y="139" fill="#F1F6FF" font-family="Arial, Helvetica, sans-serif" font-size="61" font-weight="700" letter-spacing="-2">Mehmet Ali Güven</text>
+  <text x="53" y="182" fill="#86CAFF" font-family="Arial, Helvetica, sans-serif" font-size="25">Yazılım Geliştirici</text>
+  <text x="53" y="210" fill="#A4C6E7" font-family="Arial, Helvetica, sans-serif" font-size="18">Software Developer</text>
+  <text x="53" y="249" fill="#A6B6CE" font-family="Arial, Helvetica, sans-serif" font-size="15">Sade arayüzler. Birlikte çalışan deneyimler.</text>
+  <text x="53" y="273" fill="#859AB7" font-family="Arial, Helvetica, sans-serif" font-size="14">Thoughtful interfaces. Connected experiences.</text>
+  <path d="M53 297H746" stroke="#24344D"/>
+  <text x="53" y="321" fill="#AFBED5" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="1.2">WEB · ANDROID · ARAYÜZ TASARIMI · GERÇEK ZAMANLI SİSTEMLER</text>
+  <text x="53" y="343" fill="#8298B7" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="1.5">WEB · ANDROID · UI/UX · REALTIME SYSTEMS</text>
+  <rect x="876" y="78" width="258" height="218" rx="20" fill="url(#mark)" stroke="#3B5475" stroke-opacity=".55"/>
+  <rect x="895" y="98" width="8" height="8" rx="2" fill="#66C4FF"/>
+  <path d="M925 230V139L963 183L1001 139V230" stroke="#B8D9FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1101 154C1089 139 1069 138 1053 151C1037 164 1037 203 1052 217C1067 231 1089 230 1101 218V189H1075" stroke="#65BBFB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M896 274H1114" stroke="#395575"/>
 </svg>
