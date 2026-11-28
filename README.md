@@ -303,6 +303,86 @@ Player and primary controls while media is being prepared.
 | Derleme ve takip<br>Builds and change tracking | Node.js · Gradle · Git · GitHub Actions | Web/Android derlemesi, kod geçmişi ve seçili otomatik kontroller.<br>Web/Android builds, source history and selected automated checks. |
 | Web yayın yapılandırması<br>Web deployment configuration | Vercel · Vite | Vite çıktısı, uygulama yönlendirmeleri ve yanıt başlığı yapılandırması.<br>Vite output, application routing and response-header configuration. |
 
+### Hangi tarafta hangi dil ve hangi kod var?
+
+*Which language and code belongs to each platform?*
+
+**Türkçe**
+
+**Web arayüzü JavaScript ile, Android uygulamasının büyük bölümü Java 17 ile yazılmıştır.** Java ve JavaScript ayrı dillerdir. Webdeki Node.js 24, Java sürümü değildir; derleme ve test araçlarını çalıştıran JavaScript ortamıdır. Backend'de ise TypeScript Edge Functions ve PostgreSQL SQL/PLpgSQL fonksiyonları kullanılır.
+
+**English**
+
+**The web interface is written in JavaScript; most of the Android application is written in Java 17.** Java and JavaScript are different languages. Node.js 24 is the JavaScript environment for web build and test tooling, not a Java version. The backend uses TypeScript Edge Functions and PostgreSQL SQL/PLpgSQL functions.
+
+| Taraf / modül<br>Platform / module | Dil / kod biçimi<br>Language / code format | Ne yapıyor ve nerede bulunuyor?<br>Responsibility and source location |
+| :--- | :--- | :--- |
+| Web ekranları ve navigasyon<br>Web screens and navigation | JavaScript · ES Modules | Tarayıcıdaki ekran akışları ve etkileşimler. Örnek: `src/app.js`, `src/navigation.js`, `src/reference-ui.js`.<br>Screen flows and interactions in the browser. Examples: `src/app.js`, `src/navigation.js`, `src/reference-ui.js`. |
+| Web görünümü<br>Web appearance | HTML · CSS | Sayfa giriş yapısı ve görsel düzen. Örnek: `index.html`, `src/theme.css`, oda/oynatıcı CSS dosyaları.<br>Page entry structure and visual layout. Examples: `index.html`, `src/theme.css`, room/player CSS files. |
+| Web oynatıcı<br>Web player | JavaScript · HLS.js | Tarayıcı medya kontrolü, HLS entegrasyonu, zaman çizgisi ve oynatıcı düzeni. Örnek: `src/player.js`, `src/player-chrome.js`, `src/player-layout.js`.<br>Browser media controls, HLS integration, timeline and player layout. Examples: `src/player.js`, `src/player-chrome.js`, `src/player-layout.js`. |
+| Web oda ve iletişim<br>Web rooms and communication | JavaScript · WebRTC APIs | Oda, seçim, senkron, ses ve ekran paylaşımı istemci mantığı. Örnek: `src/room.js`, `src/choice.js`, `src/sync.js`, `src/voice.js`, `src/screen.js`.<br>Client logic for rooms, selection, synchronization, voice and screen sharing. Examples: `src/room.js`, `src/choice.js`, `src/sync.js`, `src/voice.js`, `src/screen.js`. |
+| Web backend bağlantısı<br>Web backend connection | JavaScript · Supabase JS | Tarayıcının oturum, RPC ve Realtime istekleri. Örnek: `src/service.js`; sunucu işleminin kendisi bu istemci kodundan ayrıdır.<br>Browser sessions, RPC and Realtime requests. Example: `src/service.js`; the server operation itself is separate from this client code. |
+| Tarayıcı uzantısı<br>Browser extension | JavaScript · JSON | Uzantı işlemleri, köprü ve manifest yapılandırması. Örnek: `extension/background.js`, `extension/bridge.js`, `extension/manifest.json`.<br>Extension behavior, integration bridge and manifest configuration. Examples: `extension/background.js`, `extension/bridge.js`, `extension/manifest.json`. |
+| Android ana uygulama<br>Android main application | Java 17 | Yerel ekranlar, oynatma, WebView bağlantısı, indirmeler, geçmiş ve TV etkileşimleri. Örnek: `MainActivity.java`, `DiscoveryActivity.java`, `MagPlayerActivity.java`, `WatchHistory.java`.<br>Native screens, playback, WebView integration, downloads, history and TV interaction. Examples: `MainActivity.java`, `DiscoveryActivity.java`, `MagPlayerActivity.java`, `WatchHistory.java`. |
+| Android ses işleme<br>Android audio processing | Kotlin · JVM hedefi 17<br>Kotlin · JVM target 17 | `MovieAudioProcessor.kt`, Media3 `BaseAudioProcessor` üzerinden ses örneklerini işler. Java tarafındaki ses sınıflarıyla birlikte çalışır.<br>`MovieAudioProcessor.kt` processes audio samples through Media3 `BaseAudioProcessor` and interoperates with Java audio classes. |
+| Android yerel arayüz kaynakları<br>Android native interface resources | Java · XML | Arayüz davranışlarının önemli kısmı Java ekran/sınıflarında; bildirim, yerleşim ve tema kaynakları XML'dedir. Örnek: `app/src/main/res/`, `AndroidManifest.xml`.<br>Much interface behavior lives in Java screens/classes; manifests, layouts and theme resources use XML. Examples: `app/src/main/res/`, `AndroidManifest.xml`. |
+| Android native filtre katmanı<br>Android native filter layer | C++17 · JNI · CMake | Reklam filtreleme kütüphanesi ve Java/native bağlantısı. Örnek: `app/src/main/cpp/`. Kaynaklar arasında üçüncü taraf bileşenler de bulunur.<br>Ad-filtering library and Java/native integration. Example: `app/src/main/cpp/`. This layer also contains third-party components. |
+| GPU görüntü işleme<br>GPU image processing | GLSL · JavaScript / Java | Shader hesapları GLSL'de, işleme planı ve çalıştırma entegrasyonu webde JavaScript, Android'de Java tarafındadır. Örnek: `public/shaders/`, Android `assets/picture/`, `PictureEffects.java`.<br>Shader calculations use GLSL; scheduling and runtime integration use JavaScript on web and Java on Android. Examples: `public/shaders/`, Android `assets/picture/`, `PictureEffects.java`. |
+| Backend HTTP ve servis entegrasyonu<br>Backend HTTP and service integration | TypeScript · Deno uyumlu Edge Runtime<br>TypeScript · Deno-compatible Edge Runtime | Katalog, istek kontrolü ve TURN bilgisi üretimi. Örnek: `supabase/functions/nova-catalog/index.ts`, `nova-turn/index.ts`, `mag-search/service.ts`.<br>Catalog integration, request validation and TURN credential issuance. Examples: `supabase/functions/nova-catalog/index.ts`, `nova-turn/index.ts`, `mag-search/service.ts`. |
+| Backend veri ve oda kuralları<br>Backend data and room rules | SQL · PL/pgSQL · PostgreSQL | Şemalar, ilişkiler, izinler, RLS, RPC fonksiyonları, oda durumu ve temizlik. Örnek: `supabase/migrations/*.sql`.<br>Schemas, relationships, permissions, RLS, RPC functions, room state and cleanup. Example: `supabase/migrations/*.sql`. |
+| Derleme ve geliştirme betikleri<br>Build and development scripts | Gradle / Groovy · JavaScript · Python · Shell | Android derlemesi, web paketleme, model/shader hazırlığı, emülatör ve sürüm yardımcıları. Örnek: `build.gradle`, `scripts/`, `qa/`.<br>Android builds, web packaging, model/shader preparation, emulator and release helpers. Examples: `build.gradle`, `scripts/`, `qa/`. |
+
+### Kullandığımız sürümler: dil, çalışma ortamı ve kütüphane
+
+*Versions used: languages, runtimes and libraries*
+
+| Bileşen<br>Component | Kaynakta görülen sürüm / hedef<br>Version / target in source | Bu sayı neyi ifade ediyor?<br>What does this number mean? |
+| :--- | :--- | :--- |
+| Java | 17 | Android kaynak ve hedef uyumluluğu. `sourceCompatibility` ve `targetCompatibility`, Java 17 olarak ayarlanmıştır.<br>Android source and target compatibility. Both `sourceCompatibility` and `targetCompatibility` are set to Java 17. |
+| Kotlin | 2.2.10 | Android Kotlin eklentisinin sürümü. `jvmTarget = 17`, Kotlin'in sürümü değil, JVM çıktı hedefidir.<br>Android Kotlin plugin version. `jvmTarget = 17` is the JVM output target, not the Kotlin language version. |
+| C++ | 17 | Native filtre katmanının C++ dil standardı; Java 17'den ayrı bir hedeftir.<br>C++ language standard for the native filter layer; separate from Java 17. |
+| JavaScript | ES Modules · ES2020 | Web kaynağı ES modülleri kullanır; Vite üretim çıktısının hedefi `es2020` olarak ayarlanmıştır.<br>Web source uses ES modules; Vite's production build target is set to `es2020`. |
+| Node.js | 24.x | Web derleme ve test çalışma ortamı; kullanıcının tarayıcısında Java veya Node kurulumu gerektiren bir arayüz anlamına gelmez.<br>Runtime for web builds and tests; it does not make the browser interface depend on a Java or Node installation. |
+| Vite | 8.3.5 | Web geliştirme ve üretim derleme aracı.<br>Web development and production build tool. |
+| HLS.js | 1.7.3 | Webde HLS oynatma kütüphanesi.<br>HLS playback library on the web. |
+| Supabase JS | 2.118.0 | Web istemcisinin Supabase bağlantı kütüphanesi.<br>Supabase client library used by the web application. |
+| Android Media3 | 1.11.1 | ExoPlayer, HLS/DASH, arayüz, veritabanı ve efekt bileşenleri için kullanılan sürüm.<br>Version used for ExoPlayer, HLS/DASH, UI, database and effect components. |
+| AndroidX WebKit | 1.15.0 | Android WebView entegrasyonundaki destek kütüphanesi.<br>Support library for Android WebView integration. |
+| Android Gradle Plugin | 8.13.2 | Android derleme eklentisinin sürümü.<br>Android build plugin version. |
+| Gradle | 8.13 | İncelenen GitHub Actions iş akışlarında yapılandırılan derleme aracı sürümü.<br>Build-tool version configured in the reviewed GitHub Actions workflows. |
+| Android SDK | minSdk 23 · targetSdk 35 · compileSdk 36 | Desteklenen en düşük API, hedef davranış API'si ve derleme API'si. Bunlar Java sürümü değildir.<br>Minimum supported API, targeted behavior API and compile API. These are not Java versions. |
+| Android NDK | 27.2.12479018 | C++ native bileşenin derleme araç zinciri.<br>Toolchain for the native C++ component. |
+| CMake | 3.22.1 | Android native derlemesi için uygulama yapılandırmasında seçilen sürüm.<br>Version selected in the application configuration for Android native builds. |
+| JUnit · Robolectric | 4.13.2 · 4.16.1 | Android birim/simülasyon test bağımlılıkları.<br>Android unit/simulation test dependencies. |
+| TypeScript · Deno · PostgreSQL | Dil ve çalışma ortamı kaynakta belirli; canlı servis sürümü burada sabitlenmiyor.<br>Language and runtime are identified in source; live service versions are not pinned here. | TypeScript Edge Functions ve SQL/PLpgSQL kodunu tanımlar; canlı Deno/PostgreSQL motor sürümü için ayrı ortam doğrulaması gerekir.<br>Identifies TypeScript Edge Functions and SQL/PLpgSQL code; exact live Deno/PostgreSQL engine versions require environment verification. |
+
+### Kaynak dosya sayıları ve sayım kapsamı
+
+*Source file counts and counting scope*
+
+| Kaynak alanı<br>Source area | Dosya sayısı<br>File count | Kapsam<br>Scope |
+| :--- | :--- | :--- |
+| Web uygulaması JavaScript modülleri<br>Web application JavaScript modules | 48 `.js` | Yalnızca web deposundaki `src/` altı.<br>Only the web repository's `src/` directory. |
+| Web stil dosyaları<br>Web style files | 9 `.css` | Yalnızca web deposundaki `src/` altı.<br>Only the web repository's `src/` directory. |
+| Web giriş sayfası<br>Web entry page | 1 `index.html` | Web uygulamasının kök giriş belgesi.<br>The root entry document of the web application. |
+| Android ana uygulama paketi<br>Android main application package | 89 `.java` · 1 `.kt` | Yalnızca `app/src/main/java/com/magtv/player/` altı; Kotlin dosyası `MovieAudioProcessor.kt`.<br>Only `app/src/main/java/com/magtv/player/`; the Kotlin file is `MovieAudioProcessor.kt`. |
+
+**Türkçe**
+
+Bu sayılar incelenen kaynak anlık görüntüsündeki dosya adetleridir; satır sayısı veya geliştirme yüzdesi değildir. Test/debug kodları, üçüncü taraf kaynaklar, paketlenmiş web varlıkları ve diğer klasörler bu sınırlı sayıma dahil değildir. Web arayüzünün kaynak dili JavaScript'tir; Android'de WebView içinde çalışan web kodu da JavaScript olarak kalır, yerel Android katmanı Java/Kotlin ile bağlanır.
+
+**English**
+
+These are file counts from the reviewed source snapshot, not line counts or development percentages. Test/debug code, third-party sources, bundled web assets and other directories are excluded from this scoped count. The web interface uses JavaScript; web code inside Android's WebView remains JavaScript, while the native Android layer connects through Java/Kotlin.
+
+**Türkçe**
+
+Örneğin webde oynat düğmesine basıldığında tarayıcıdaki JavaScript oynatıcı akışı çalışır. Android'in yerel oynatıcı akışında Java sınıfları Media3/ExoPlayer ile çalışır ve ses örnekleri Kotlin ses işlemcisinden geçebilir. Oda durumunu değiştiren backend isteği ise TypeScript servis katmanına ve/veya SQL RPC kurallarına gider. Aynı ürün deneyiminin farklı kısımları böyle farklı dillerle yürütülür.
+
+**English**
+
+For example, pressing play on the web runs browser-side JavaScript player logic. In the native Android playback path, Java classes work with Media3/ExoPlayer and audio samples can pass through the Kotlin processor. A backend request that changes room state goes through TypeScript service integration and/or SQL RPC rules. Different languages therefore implement different parts of the same product experience.
+
 ## 08 · Supabase kurulumu ve backend tasarımı
 
 *Supabase setup and backend design*
