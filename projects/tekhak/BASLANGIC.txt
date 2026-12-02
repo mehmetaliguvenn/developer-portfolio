@@ -1,0 +1,28 @@
+﻿TEKHAK 1.0  |  WINDOWS 64 BİT
+Mehmet Ali Güven · Magüven Studio
+
+1. ZIP dosyasına sağ tıkla, “Tümünü ayıkla”yı seç. Klasörü Belgeler gibi
+   yazabileceğin bir yere çıkar. BASLAT.cmd dosyasına çift tıkla.
+2. Panel tarayıcıda açılır. Açılmazsa CMD penceresindeki “Yönetim”
+   adresini tarayıcıya kopyala. Etkinlik boyunca sunucu penceresini
+   açık, bilgisayarı uyanık tut. Kapatmak için Ctrl+C kullan.
+3. Denemek için “Örnek etkinliği aç”a bas. 12 temsili katılımcı hazırdır.
+   Gerçek etkinliğin için ayrıca “Yeni etkinlik” seç.
+4. Katılımcılar bölümünden kişi ekle veya CSV içe aktar. “Bilet” düğmesi
+   o kişiye özel QR, kod ve bağlantıyı verir. Kişisel bileti sahibine ver.
+5. Salon ve QR bölümünde bilgisayarın Wi-Fi/Ethernet adresini seç.
+   Telefon aynı yerel ağa bağlı olmalı. Telefon kameranla salon QR'ını
+   okut, açılan sayfada kişisel biletini doğrula ve katılım kararını ver.
+6. Çekiliş ve ödüller bölümünde kontenjanları ayarla, katılımı kapat ve
+   çekilişi kesinleştir. Ödülü kabul, vazgeçme ve yedekten çağrı kişisel
+   bilet ekranında görünür. Sonuçlar salon ekranında da güncellenir.
+
+Telefondan bağlanırken 127.0.0.1 yalnızca telefonun kendisini gösterir.
+Panelden bilgisayarın ağ adresini kullan. Windows ağ izni sorarsa
+güvendiğin özel ağa izin ver. Misafir Wi-Fi cihazları birbirinden ayırabilir.
+Canlı kamera açılamazsa “QR görseli seç” ile fotoğraf kullan veya kodu yaz.
+
+Kendi sistemini bağlamak için ENTEGRASYON.md dosyasını aç.
+Yedek almak için İşlem geçmişi > Tüm etkinlikleri yedekle.
+Geri yüklemek için sunucuyu kapat, .sqlite3 yedeğini YEDEGI_GERI_YUKLE.cmd
+üzerine bırak. Eski veritabanı tarihli bir dosya olarak korunur.

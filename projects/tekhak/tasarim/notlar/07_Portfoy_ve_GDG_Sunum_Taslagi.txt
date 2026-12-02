@@ -1,0 +1,44 @@
+﻿TEKHAK — PORTFÖY VE GDG SUNUM TASLAĞI
+Geliştirici: Mehmet Ali Güven
+Mevcut durum: Ürün tasarımı ve geliştirme planı.
+
+KISA TÜRKÇE PROJE AÇIKLAMASI
+TekHak, bir topluluk etkinliğinde yaşadığım tekrar kayıt deneyiminden
+yola çıkarak tasarladığım bir çekiliş uygulaması projesidir. Doğrulanmış
+katılımcı kaydı, QR/bilet onayı, aktif-pasif katılım ve sıralı asil-yedek
+akışını bir araya getirmeyi hedefliyorum. İlk teknik plan Cloudflare
+Workers ve D1; katılımcılar için ayrıca platform üyeliği gerektirmeyen,
+ekiplerin kendi altyapısında çalıştırabileceği bir yapı üzerinde duruyorum.
+Lisans ve public depo yayını henüz karara bağlanmadı.
+Geliştiren: Mehmet Ali Güven.
+
+SHORT ENGLISH PROJECT DESCRIPTION
+TekHak is an event raffle application concept inspired by a duplicate-entry
+problem I experienced at a community event. The proposed workflow combines
+verified attendee records, QR/ticket confirmation, active and inactive
+participation states, and ordered primary and reserve winners. The initial
+technical plan targets Cloudflare Workers and D1, with self-hosting and
+no additional participant account required. Licensing and public repository
+publication are still to be decided. Current stage: product design and
+implementation planning.
+Developer: Mehmet Ali Güven.
+
+GDG HATAY'A GÖNDERİLEBİLECEK FİKİR AŞAMASI MESAJI
+Merhaba, ben Mehmet Ali Güven. Katıldığım bir topluluk etkinliğinde
+çekiliş için tekrar kayıt sorunu yaşadıktan sonra TekHak adlı bir uygulama
+fikri geliştirdim. Katılımcının biletini doğrulaması, katılımını onaylaması
+ve onaylanmayan ödüllerde sıradaki yedeğin devreye girmesi üzerine bir
+akış ve ekran taslakları hazırladım. Uygulamayı ekiplerin kendi
+altyapısında çalıştırabileceği şekilde geliştirmeyi planlıyorum.
+Uygun görürseniz taslaklar hakkındaki görüşlerinizi almak isterim.
+
+ÇALIŞAN SÜRÜM TAMAMLANDIĞINDA GÜNCELLENECEKLER
+Canlı demo adresi, gerçek repo bağlantısı, kesin lisans, kurulum adımları,
+doğrulanmış testler ve kısa kullanım videosu eklenebilir. Bunlar henüz
+hazırmış gibi yazılmamalıdır. GDG'nin kullanıp kullanmayacağına dair
+bir kabul veya resmî iş birliği iddiası eklenmez.
+
+STÜDYO BAĞLANTISI
+Magüven Studio: https://maguven.shop/tr/
+GitHub deposu: Henüz açılmadı; gerçek adres belli olunca eklenecek.
+Bu mesaj taslaktır; hiçbir kişiye veya topluluğa gönderilmemiştir.

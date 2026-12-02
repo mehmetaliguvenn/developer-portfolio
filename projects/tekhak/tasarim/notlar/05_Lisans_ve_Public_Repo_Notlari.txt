@@ -1,0 +1,45 @@
+﻿TEKHAK — LİSANS VE PUBLIC REPO NOTLARI
+Durum: KARAR BEKLİYOR. Bu metin bir kullanım lisansı değildir.
+Geliştirici: Mehmet Ali Güven
+
+1. KONUŞULAN İKİ MODEL
+A) MIT lisanslı açık kaynak yayın.
+B) Kullanım için Mehmet Ali Güven'den ayrıca izin alınan model.
+Bu paket bu seçeneklerden birini yürürlüğe koymaz. Aktif bir LICENSE
+dosyası eklenmemiştir. Public sürümden önce seçim yapılmalıdır.
+
+2. MIT SEÇİLİRSE
+MIT, lisans ve telif bildirimlerinin korunması şartıyla kullanıma,
+değiştirmeye, dağıtıma ve ticari kullanıma geniş izin verir [L1].
+Kullanıcıların her kurulum için ayrıca geliştiriciden onay almasını
+zorunlu kılan bir şart, standart MIT yaklaşımıyla uyumlu değildir.
+Mehmet Ali Güven'in adı README ve geliştirici bölümünde belirtilebilir.
+MIT'nin bildirim koruma şartı, her ekranda zorunlu logo, footer bağlantısı
+veya reklam gösterme şartı olarak sunulmamalıdır.
+
+3. ÖNCEDEN İZİN GEREKTİREN MODEL SEÇİLİRSE
+Kimlerin, hangi amaçlarla, hangi koşullarda kullanabileceği açıkça
+yazılmalıdır. Kaynak kodu görülebilir olsa bile herkese kendiliğinden
+yeniden kullanım hakkı verilmiyorsa bu model standart açık kaynak
+tanımıyla aynı şekilde tanıtılmamalıdır [L2].
+Görüşme gerektiren model kontrol sağlar; ekiplerin kendi başına kurup
+denemesini zorlaştırabilir. Bu bir ürün tercihi olarak değerlendirilecek.
+Bu pakette bağlayıcı özel lisans metni hazırlanmış değildir.
+
+4. PUBLIC REPO TEK BAŞINA LİSANS YERİNE GEÇMEZ
+Kodun herkese görünmesi, genel kullanım/değiştirme/yeniden dağıtım
+izinlerinin otomatik verildiği anlamına gelmez [L3].
+Public repo görünürlüğü ile kullanım lisansı ayrı kararlardır.
+
+5. KARAR VERİLDİĞİNDE
+- Seçilen gerçek lisans metni LICENSE dosyasına konur.
+- Yazılım, doküman ve görsellerin kapsama nasıl girdiği belirtilir.
+- Üçüncü taraf bağımlılıkların kendi lisansları korunur.
+- Geliştirici adı Mehmet Ali Güven olarak yazılır.
+- Repo açıklaması ve README seçilen modele göre tutarlı hale getirilir.
+- Google/GDG adları ve işaretleri için resmî onay iddiasında bulunulmaz.
+
+RESMÎ / BİRİNCİL KAYNAKLAR — 29 KASIM 2026'DA KONTROL EDİLDİ
+[L1] MIT lisansı: https://opensource.org/license/mit
+[L2] Açık kaynak tanımı: https://opensource.org/osd
+[L3] Lisanssız yayın: https://choosealicense.com/no-license/

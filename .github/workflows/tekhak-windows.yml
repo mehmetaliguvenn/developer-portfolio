@@ -1,0 +1,36 @@
+name: TekHak Windows
+on:
+  push:
+    paths:
+      - 'projects/tekhak/**'
+      - '.github/workflows/tekhak-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: projects/tekhak
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build verified Windows ZIP
+        run: python paketle.py
+      - name: Start the extracted release and run the regression suite
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'TekHak Windows test'
+          Expand-Archive -LiteralPath 'dist/TekHak-1.0.0-Windows-x64.zip' -DestinationPath $dest
+          Set-Location (Join-Path $dest 'TekHak')
+          & '.\calistirici\python.exe' -X utf8 -B -m unittest discover -s testler -v
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TekHak-Windows-x64
+          path: projects/tekhak/dist/TekHak-1.0.0-Windows-x64.zip
+          retention-days: 7

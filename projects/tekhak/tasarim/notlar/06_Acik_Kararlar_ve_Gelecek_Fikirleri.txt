@@ -1,0 +1,39 @@
+﻿TEKHAK — AÇIK KARARLAR VE GELECEK FİKİRLERİ
+
+ÖNCE KARAR VERİLECEKLER
+1. Katılımcı/bilet listesi nereden gelecek? Kendi üretimimiz, CSV içe
+   aktarma veya mevcut sisteme doğrulanmış bir bağlantı mı?
+2. İlk girişte otomatik kayıt olayını hangi sistem iletecek?
+3. Aynı kişiye verilen farklı biletler hangi kişi kimliğiyle birleşecek?
+4. Katılım onayı ne zaman açılıp kapanacak?
+5. Ödül onay süresi ve bağlantı kesintisinde uygulanacak kural ne olacak?
+6. Yedek sayısı her zaman asil sayısına mı eşit olacak, ayarlanabilecek mi?
+7. Bir kişi farklı ödülleri kazanabilecek mi, etkinlik genelinde tek ödül mü?
+8. Otomatik yedek terfisi panel kapalıyken de çalışacak mı?
+9. Yönetici erişimi mevcut sistemden mi, ayrı korumalı girişten mi gelecek?
+10. Veriler ne kadar tutulacak, kim dışa aktarabilecek ve silecek?
+11. Sahne görünümünde tam ad mı, kısaltılmış ad mı kullanılacak?
+12. MIT mi, önceden izin gerektiren model mi seçilecek?
+
+SONRA DEĞERLENDİRİLEBİLECEKLER
+- Türkçe ve İngilizce arayüz.
+- Farklı toplulukların adı, rengi ve görsel kimliği.
+- Bir kurulumda birden fazla etkinlik; verilerinin birbirinden ayrılması.
+- Bilet verisi için belgelenmiş entegrasyon arayüzü.
+- Canlı ekran güncellemeleri ve yoğun etkinlikler için iyileştirmeler.
+- Çekiliş geçmişinin dışa aktarılması.
+- Kurulumu kolaylaştıran dağıtım şablonu.
+- Tarayıcıya eklenebilen PWA görünümü.
+- İsteğe bağlı uygulama dışı bildirimler; servis ve gönderim izni ayrıca ele alınır.
+- Sonucun sonradan doğrulanmasına yardımcı olacak gelişmiş çekiliş kayıtları.
+
+KAÇINILACAK VARSAYIMLAR
+- Her QR'ın geçerli bilet sayılması.
+- Kişi sadece evet dedi diye fiziksel olarak salonda olduğunun kabulü.
+- Tarayıcı çerezi/IP ile gerçek kişi başına tek hak garantisi verilmesi.
+- Görsellerin çalışan veya resmen kabul edilmiş bir uygulama gibi sunulması.
+- Bütün bilet sağlayıcılarına hazır entegrasyon varmış gibi davranılması.
+- Ücretsiz hizmet kotalarının sınırsızmış gibi anlatılması.
+
+Bu listedeki açık kararlar ürünü başlatmak için referanstır. Sonradan
+karar değişirse görseller, kurallar ve uygulama birlikte güncellenmelidir.

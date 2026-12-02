@@ -1,0 +1,36 @@
+﻿TEKHAK — GÖRSEL KILAVUZU VE TASARIM NOTLARI
+
+01_Salon_QR_Katilim_Ekrani.png
+Salonda gösterilecek ortak QR ve etkinlik kodu. Katılımcı doğru onay
+sayfasına ulaşır. Kayıtlı/onaylı/bekleyen/pasif sayıları örnek olarak verilir.
+
+02_Mobil_Katilim_Onayi_ve_Bilet_Dogrulama.png
+Üç telefon ekranı: evet/hayır seçimi, kişisel QR bilet veya kod doğrulama,
+onaylanmış katılım. Yeni isimle ek kayıt yerine mevcut bilet kaydı kullanılır.
+
+03_Katilimci_Yonetim_Paneli.png
+Katılımcı listesi, arama/filtre, kayıt ekleme, bilet kodu ve durumlar.
+Gerçek uygulamada aynı kodun tekrar eklenmesi sunucuda engellenmelidir.
+
+04_Cekilis_10_Asil_10_Yedek.png
+Çark, 10 asil ve sıralı 10 yedek yan yana. Liste görünümü seçeneği de
+gösterilir. Bir asilin ödül onayı beklenirken sıradaki yedek görünür.
+
+05_Odul_Onayi_ve_Yedekten_Cagri.png
+Üç farklı an: asil kazanan ödülünü onaylar; birinci yedek bekler;
+asilin onayı gelmezse aynı yedek ödül için çağrılır. Bu ekranlar katılım
+onayından farklı olarak çekiliş sonrasındaki ödül kabulünü anlatır.
+
+ORTAK GÖRSEL DİL
+Beyaz ve açık gri yüzeyler, koyu ve okunaklı metin, mavi ana işlemler,
+sınırlı yeşil/sarı/kırmızı durum renkleri. Durumlar sadece renkle değil,
+yazı ve ikonla da belirtilir. Telefon, yönetim ve salon için amaca uygun
+ayrı düzenler kullanılır. Geliştirmede klavye, ekran okuyucu, azaltılmış
+hareket ve mobil erişilebilirlik davranışları ayrıca uygulanmalıdır.
+
+GÖRSELLERİN SINIRI
+Bu dosyalar kavramsal arayüz görselleridir; düğmeler ve QR kodlar çalışan
+bir uygulama içermez. Sayılar, kısa bilet kodları ve isimler örnektir.
+Örnek kısa kodların üretim güvenlik standardı olduğu varsayılmamalıdır.
+128 kayıt: 96 onaylı, 24 bekleyen ve 8 pasif tasarım senaryosu kullanılmıştır.
+GDG Hatay, bağımsız önerinin hedef topluluk senaryosudur.

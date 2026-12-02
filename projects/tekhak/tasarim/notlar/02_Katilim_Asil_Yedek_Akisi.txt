@@ -1,0 +1,80 @@
+﻿TEKHAK — KATILIM, ASİL VE YEDEK AKIŞI
+Bu belge, katılım onayı ile ödül onayını birbirinden ayırır.
+
+1. ETKİNLİĞİN HAZIRLANMASI
+Organizatör etkinliği, ödülleri, katılımcı kaynağını ve asil/yedek
+sayılarını belirler. Görsel örnekte 10 asil ve 10 yedek vardır; sayıların
+ayar olabilmesi önerilir. Ödül onay süresi de ayrıca ayarlanmalıdır.
+
+2. İLK GİRİŞ VE OTOMATİK KAYIT
+Etkinliğin girişinde doğrulanan kişi otomatik olarak katılımcı havuzuna
+eklenir. İlk durum ONAY BEKLİYOR olur. Yeni isim yazmak ek hak vermez.
+Otomatik ekleme için bir veri kaynağı gerekir: uygulamanın kendi giriş
+işlemi veya mevcut kayıt sisteminden gelen doğrulanmış giriş bilgisi.
+Bu bağlantı henüz kurulmuş değildir. İlk bağımsız demoda giriş listesi
+örnek veri ya da liste içe aktarma ile temsil edilebilir.
+
+3. ORTAK QR VE KİŞİYE ÖZEL BİLETİN FARKI
+Salondaki ortak QR doğru etkinliğin onay sayfasını açar.
+Ekranda görülen HATAY26 gibi etkinlik kodu da bu sayfaya ulaşmayı sağlar.
+Kişiye özel bilet/kod ise hangi katılımcının işlem yaptığını doğrular.
+Ortak etkinlik kodu kişisel bilet yerine geçmez ve tek başına tekrar
+katılımı engellemez.
+
+4. KATILIM ONAYI
+Kişi uygulamada çekilişe katılıp katılmadığını evet/hayır ile belirtir.
+Kendi QR biletini okutur veya kişisel kodunu girer.
+- Bilet doğrulanır ve EVET seçilirse mevcut kayıt AKTİF/ONAYLI olur.
+- HAYIR seçilirse kişinin doğrulanmış kaydı PASİF olur.
+- Onay penceresi kapandığında tamamlanmamış kayıtlar PASİFE alınır.
+Güvenli bir bilet oturumu zaten varsa tekrar kod yazdırmak gerekmeyebilir.
+Hangi seçim yapılırsa yapılsın, başka birinin kaydı doğrulama olmadan
+değiştirilemez. Ortak QR'ı açmak başkasını pasife alma yetkisi vermez.
+
+5. TEK HAK KURALI
+Doğrulama yeni bir kayıt açmaz, mevcut katılımcının durumunu günceller.
+Aynı biletin farklı isimle, farklı cihazla veya eş zamanlı yeniden
+girilmesi ikinci bir hak üretmemelidir.
+Bir kişiye birden fazla geçerli bilet verilebiliyorsa bunları aynı
+organizatör katılımcı kimliğine bağlayan ek bir kural gerekir.
+Sadece bilet başına benzersizlik, her koşulda gerçek kişi başına
+benzersizlik sağlamaz. Kimlik kaynağı organizatörle netleştirilmelidir.
+
+6. ÇEKİLİŞİN BAŞLATILMASI
+Organizatör katılımı kapatır. Çekilişe yalnızca AKTİF kayıtlar girer.
+Bu andaki uygun katılımcı listesi sabitlenir ve çekilişe bağlanır.
+Kazananı sunucu belirler; çark seçilen sonucu görsel olarak gösterir.
+Çark yerine liste görünümü de kullanılabilir.
+Yeterli uygun kişi varsa birbirinden farklı 10 asil ve 10 yedek seçilir.
+Bir kişi aynı çekilişte hem asil hem yedek olamaz; yedek sırası korunur.
+20 uygun kişi yoksa 10+10 seçim sessizce tamamlanmış gibi gösterilmez.
+Organizatör daha düşük sayıyı seçer ya da açık bir uyarı görür.
+
+7. ÖDÜL ONAYI: KATILIM ONAYINDAN AYRI BİR İŞLEM
+Asil kazanan telefonda ödülünü kabul eder veya vazgeçer.
+Ödül onay durumları: BEKLİYOR, KABUL ETTİ, VAZGEÇTİ, SÜRESİ DOLDU.
+Katılımcının daha önce çekilişe evet demesi ödülü kabul ettiği anlamına
+gelmez. Ekranlarda iki onayın adı ayrı gösterilmelidir.
+
+8. YEDEĞİN DEVREYE GİRMESİ
+Asil vazgeçer veya ayarlanmış sürede yanıt vermezse aynı ödül için
+sıradaki uygun yedek çağrılır. Yedek de ödülü onaylar veya vazgeçer.
+Birinci yedek uygun değilse ikinciye, sonra diğerlerine geçilir.
+Aynı yedek aynı anda iki ödüle atanmaz. Yinelenen istek ikinci bir
+terfi işlemi oluşturmamalıdır. Onayı tamamlanmış ödül korunur.
+Yedekler biterse durum organizatöre açıkça gösterilir.
+
+9. OTOMASYONUN ÇALIŞMA ŞEKLİ
+İlk uygulamada organizatör panelinde süre/durum kontrolü ve kontrollü
+yedek çağrısı uygulanabilir. Panel kapalıyken de otomatik terfi istenirse
+sunucuda süre kontrolü yapan bir zamanlayıcı veya eşdeğer görev gerekir.
+Bu ayrıntı uygulama aşamasında seçilir; yalnızca telefon sayfasının
+açık kalmasına dayanan bir sistem kurulmaz. E-posta/SMS gönderimi
+ayrı servis ve ayrıca karar gerektirir; ilk demo uygulama içi durumla
+çalışabilir.
+
+10. SALONDA BULUNMA KONUSU
+Geçerli biletini uzaktan yükleyebilen biri de onay verebilir.
+Ortak QR veya evet cevabı tek başına fiziksel olarak salonda olmanın
+kesin kanıtı değildir. Böyle bir gereksinim varsa görevli doğrulaması
+ya da doğrulanmış giriş kaydıyla eşleştirme ayrıca tasarlanmalıdır.

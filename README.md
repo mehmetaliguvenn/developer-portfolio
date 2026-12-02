@@ -8,6 +8,7 @@ Web ve Android uygulamaları geliştiriyorum. Bilişim Güvenliği ön lisans ö
 
 | Çalışma | İncelemek için |
 | --- | --- |
+| **Yeni proje · TekHak** · QR bilet doğrulama, tek katılım hakkı ve sıralı yedek çekilişi | [Projeyi incele ve çalıştır](projects/tekhak/README.md) |
 | **MAG TV / NOVA SHARE** · Web, telefon ve TV’de birlikte izleme | [Web uygulaması](https://magtvnova.vercel.app/) · [Oda ekranı](projects/mag-tv/assets/web/03-watch-party.png) |
 | **Blade Agent AI** · n8n, yapay zekâ ve CRM entegrasyonları | [İki dakikalık demo](https://youtu.be/IeyiYTnG1k8) |
 | **MAGUVEN Studio** · Sektörel web tasarımı ve müşteri teslimi | [Stüdyo ve demolar](https://maguven.shop/tr/) · [M&A Çelik Yapı](https://macelikyapi.com/) |

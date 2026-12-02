@@ -1,0 +1,50 @@
+﻿TEKHAK — FİKİR, AMAÇ VE ÜRÜN KAPSAMI
+Geliştirici: Mehmet Ali Güven | Tarih: 29 Kasım 2026
+Durum: Tasarım ve geliştirme planı
+
+1. ÇIKIŞ NOKTASI
+Bir etkinlik çekilişinde aynı kişinin adını birden fazla kez yazması,
+katılımcıların eşit şansa sahip olduğuna duyduğu güveni zedeler.
+Elle form doldurma, isim kopyalama ve son anda liste temizleme işlerini
+azaltan; doğrulanmış kayda dayalı bir katılım akışı hedefleniyor.
+
+2. ÜRÜNÜN KISA TANIMI
+Etkinlik ekiplerinin kendi altyapısında çalıştırabileceği; QR/bilet
+doğrulaması, katılım onayı ve asil-yedek çekilişi sunan bir web uygulaması.
+Çalışma adı TekHak. Ürün adı kamuya açılmadan önce ayrıca değerlendirilebilir.
+
+3. KİMLER İÇİN?
+- GDG Hatay gibi geliştirici toplulukları.
+- Üniversite öğrenci kulüpleri.
+- Buluşma, atölye ve küçük konferans düzenleyen ekipler.
+Bu grupların talebi henüz doğrulanmış değildir. Bir pilot etkinlikte
+gerçek kullanım geri bildirimi alınması hedeflenir.
+
+4. KULLANIM ALANLARI
+A. Salon ekranı: Ortak QR, katılım onayı ve etkinlik bilgileri.
+B. Katılımcının telefonu: Evet/hayır, bilet/kod doğrulama, sonuçlar.
+C. Organizatör paneli: Etkinlik, kayıtlar, ödüller, durumlar ve rapor.
+D. Çekiliş ekranı: Çark veya liste görünümü; asil ve sıralı yedekler.
+E. Kazananın telefonu: Ödül kabulü, vazgeçme ve yedekten çağrılma.
+
+5. ÜYELİK VE BAĞIMSIZ ÇALIŞTIRMA
+Katılımcı mevcut etkinlik bileti veya kişisel koduyla işlem yapabilsin.
+Ayrıca bir TekHak hesabı ya da Google hesabı açması zorunlu olmasın.
+Organizatör kodu kendi altyapısında çalıştırabilsin, verileri kendi
+veritabanında saklasın. Yönetici erişimi ayrıca korunmalıdır.
+İlk kurulumun yapılması gerekir; üyelik gerektirmemesi kurulumun veya
+barındırma kotalarının bulunmadığı anlamına gelmez.
+
+6. İLK ÇALIŞAN SÜRÜMÜN SINIRI
+Etkinlik oluşturma, katılımcı listesi alma, tekil bilet doğrulama,
+katılım onayı, asil/yedek seçimi, ödül onayı ve sonuç kaydı.
+İlk sürüm tarayıcıdan çalışır. Ayrı Android uygulaması, ödeme sistemi,
+geniş bir bilet satış platformu ve tüm servislerle hazır entegrasyon
+ilk kapsamın parçası değildir.
+
+7. BAŞARI ÖLÇÜTÜ
+Organizatör kayıtları elle ayıklamak zorunda kalmasın.
+Bir bilet tekrar kullanıldığında ikinci çekiliş hakkı doğmasın.
+Telefon ve organizatör ekranı aynı durumu göstersin.
+Asil onaylamadığında yedek sırası karışmasın.
+Pilot organizatör sonraki etkinlikte yeniden kullanmak istesin.

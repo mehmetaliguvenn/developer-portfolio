@@ -1,0 +1,21 @@
+﻿TEKHAK — GELİŞTİRİCİ VE PROJE KREDİSİ
+
+Ad soyad: Mehmet Ali Güven
+Rol: Developer / Proje geliştiricisi
+Stüdyo: Magüven Studio
+Web: https://maguven.shop/tr/
+
+Projenin çıkış noktası, Mehmet Ali Güven'in bir topluluk etkinliğinde
+yaşadığı tekrar kayıt ve çekilişte fazladan hak elde etme deneyimidir.
+Ürün, bu deneyimden hareketle farklı etkinlik ekiplerinin kendi
+altyapısında kullanabileceği bir çözüm olarak planlanmıştır.
+
+Önerilen geliştirici satırı:
+Geliştiren: Mehmet Ali Güven
+
+Önerilen İngilizce satır:
+Developed by Mehmet Ali Güven
+
+Bu sürümde geliştirme planı ve arayüz taslakları bulunmaktadır.
+Üretim sürümü tamamlanmış, kullanıma alınmış veya testleri geçmiş gibi
+bir ifade kullanılmamalıdır. Lisans ve atıf koşulları ayrıca seçilecektir.

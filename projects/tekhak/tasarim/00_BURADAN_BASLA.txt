@@ -1,0 +1,58 @@
+﻿TEKHAK — PROJE BAŞLANGIÇ PAKETİ
+Sürüm: 0.1 / Ürün fikri, ekran tasarımı ve geliştirme planı
+Tarih: 29 Kasım 2026
+Geliştirici / Developer: Mehmet Ali Güven
+Stüdyo: Magüven Studio — https://maguven.shop/tr/
+
+BU PAKET NEDİR?
+TekHak için hazırlanan beş ekran görselini ve üzerinde konuşulan ürün,
+katılım, çekiliş, yedek, teknik altyapı ve lisans notlarını bir araya getirir.
+Gelecekte açılacak GitHub deposuna başlangıç referansı olarak taşınabilir.
+Bu sürüm tasarım ve planlama paketidir; çalıştırılabilir uygulama kodu,
+canlı veritabanı veya gerçek bilet doğrulama sistemi içermez.
+
+OKUMA SIRASI
+1. README.md: Projenin kısa Türkçe ve İngilizce tanıtımı.
+2. notlar/01_Fikir_ve_Kapsam.txt: Sorun, hedef kullanıcılar, ürün kapsamı.
+3. notlar/02_Katilim_Asil_Yedek_Akisi.txt: Kesinleşen akış ve durumlar.
+4. notlar/03_Teknik_Mimari_ve_Barindirma.txt: Workers, D1 ve entegrasyon.
+5. notlar/04_Yol_Haritasi_ve_Kabul_Kriterleri.txt: Geliştirme aşamaları.
+6. notlar/05_Lisans_ve_Public_Repo_Notlari.txt: Henüz seçilmemiş lisans.
+7. notlar/06_Acik_Kararlar_ve_Gelecek_Fikirleri.txt: Sonraki kararlar.
+8. notlar/07_Portfoy_ve_GDG_Sunum_Taslagi.txt: Sunum için kullanılabilir metin.
+9. notlar/08_Gorsel_Kilavuzu.txt: Beş görselin anlattığı ekranlar.
+
+GÖRSELLER
+gorseller/01_Salon_QR_Katilim_Ekrani.png
+gorseller/02_Mobil_Katilim_Onayi_ve_Bilet_Dogrulama.png
+gorseller/03_Katilimci_Yonetim_Paneli.png
+gorseller/04_Cekilis_10_Asil_10_Yedek.png
+gorseller/05_Odul_Onayi_ve_Yedekten_Cagri.png
+
+Görseller orijinal PNG içerikleri korunarak pakete eklenmiştir.
+QR kodlar, bilet kodları, isimler ve sayılar tasarım örnekleridir.
+Görsellerdeki QR'lar gerçek bir etkinliğe katılım sağlamak için kullanılmaz.
+
+MEVCUT KARARLAR
+- Bağımsız, farklı topluluklarca kullanılabilecek bir web uygulaması.
+- Kişi giriş kaydından otomatik eklenir, katılım onayını ayrıca tamamlar.
+- Evet/hayır seçimi ve bilet/kişisel kod doğrulaması mevcut kaydı günceller.
+- Aynı etkinlikte aynı katılımcı için tek çekiliş hakkı.
+- Onaylı/aktif katılımcılardan asil ve sıralı yedek seçimi.
+- Ödülünü onaylamayan asilin yerine sıradaki uygun yedeğin çağrılması.
+- İlk teknik hedef: Cloudflare Workers ve D1.
+- Katılımcıya ek bir platform üyeliği zorunlu tutulmaması.
+- Proje geliştiricisi: Mehmet Ali Güven.
+
+LİSANS DURUMU
+MIT veya önceden izin gerektiren bir kullanım modeli henüz seçilmedi.
+Bu pakete yürürlükte bir MIT LICENSE dosyası eklenmedi; lisans notları
+karar vermek için hazırlanmıştır. Kamuya açılacak sürümden önce seçilecek.
+
+GDG HATAY
+Görseller GDG Hatay için bağımsız bir tasarım önerisi ve örnek senaryodur.
+Bu paket, Google veya GDG'nin projeyi kabul ettiği ya da kullandığı anlamına
+gelmez. Proje başka toplulukların adına ve görünümüne uyarlanabilir.
+
+DOSYA BÜTÜNLÜĞÜ
+DOSYA_LISTESI_SHA256.txt dosyası içeriklerin SHA-256 özetlerini içerir.

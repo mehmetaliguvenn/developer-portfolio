@@ -1,0 +1,92 @@
+﻿TEKHAK — TEKNİK MİMARİ VE BARINDIRMA PLANI
+Teknik hedef: Cloudflare Workers + D1
+Bu belgede yer alanlar önerilen yapıdır; kurulum henüz yapılmamıştır.
+
+1. BİLEŞENLER
+- Arayüz: TypeScript ve React tabanlı bir web arayüzü öneriliyor.
+  Derleme için Vite değerlendirilebilir; paket sürümleri uygulamaya
+  başlanırken sabitlenir. Ekranlar telefon ve büyük ekrana uyarlanır.
+- Workers: QR/bilet doğrulama, durum güncelleme, yönetici işlemleri,
+  çekiliş ve yedek terfisi için sunucu API'si.
+- Workers Static Assets: Derlenmiş arayüz dosyalarını sunma [K1].
+- D1: Kalıcı SQL kayıtları; Workers ile birlikte kullanılabilir [K2].
+- GitHub: Kaynak kodu, dokümantasyon ve sürüm geçmişi.
+- GitHub Actions: Test, derleme ve istenirse yayına gönderme [K3].
+  Canlı uygulamanın çalıştığı sunucunun yerini almaz.
+
+2. MEVCUT WORKER'A ENTEGRASYON
+Mehmet Ali Güven'in mevcut bir Worker'ı bulunduğu bilgisi esas alındı.
+Mevcut kod, yollar ve bağlar incelendikten sonra örneğin /tekhak altında
+entegrasyon değerlendirilebilir. Gerekirse aynı hesapta ayrı bir Worker
+tercih edilebilir. Mevcut projeye bağlantı henüz yapılmamıştır.
+TekHak tabloları ve yetkileri diğer uygulamanın verilerine karışmamalıdır.
+
+3. ÖNERİLEN VERİ MODELİ
+events: Etkinlik kimliği, adı, katılım penceresi ve çekiliş ayarları.
+participants: Organizatörden gelen tekil kişi kimliği, etkinlik kimliği,
+             görünen ad, giriş zamanı ve katılım onay durumu.
+tickets: Bilet kimliği, bağlı katılımcı, doğrulama özeti ve geçerlilik.
+prizes: Ödül ve ilgili kontenjanlar.
+draws: Çekiliş kimliği, sabitlenmiş uygun liste, zaman ve işlem anahtarı.
+draw_entries: Asil/yedek sıraları ve çekilişteki kişi bağlantıları.
+awards: Ödül ataması, onay durumu, son yanıt zamanı ve süre sınırı.
+audit_events: Durum değişikliklerinin işlem ve zaman kaydı.
+
+Veritabanı düzeyinde en az şu benzersizlikler tasarlanmalıdır:
+- Aynı etkinlik + aynı organizatör katılımcı kimliği: tek kayıt.
+- Aynı etkinlik + aynı bilet kimliği: tek bilet bağlantısı.
+- Aynı çekiliş + aynı katılımcı: tek çekiliş satırı.
+- Aynı çekiliş + aynı grup + aynı sıra: tek sıralama.
+- Aynı istek/işlem anahtarı: tek sonuç.
+Bu taslak nihai SQL şeması değildir; göç dosyaları geliştirmede yazılır.
+
+4. BİLETİN GERÇEKTEN DOĞRULANMASI
+QR'ı okuyabilmek, o biletin doğru etkinliğe ait olduğunu kanıtlamaz.
+İlk seçenek uygulamanın ürettiği güvenli kişisel biletlerdir.
+Diğer seçenek organizatörün onaylı listesindeki bilet/kodlarla eşleştirmedir.
+Harici bilet sağlayıcısı için o servisin veri biçimi ve izin verdiği erişim
+ayrıca incelenmelidir. GDG/Google tarafıyla hazır API entegrasyonu olduğu
+iddia edilmez. Herhangi bir yüklenen QR otomatik olarak kabul edilmez.
+
+5. YETKİ VE VERİ KORUMA
+Katılımcıya ayrı üyelik şartı konmadan bilet bazlı işlem yapılabilir.
+Yönetici işlemleri kimlik doğrulaması ve rol kontrolü gerektirir.
+Mevcut yönetici sistemi veya Cloudflare Access gibi bir çözüm uygulama
+aşamasında değerlendirilebilir; kimlik üstbilgileri doğrulanmadan güvenilmez.
+Bilet kodları tahmin edilmesi zor üretilir, denemeler sınırlandırılır.
+Sırlar kaynak koduna, görsellere veya public depoya yazılmaz.
+Ekrandaki örnek kısa kodlar üretimdeki güvenli kod biçimi için standart değildir.
+Bilet görselinin tamamını saklamak varsayılan ihtiyaç değildir; mümkünse
+yalnızca doğrulama için gereken bilgi işlenir ve en az veri tutulur.
+Katılımcı listesi ve kişisel bilgiler herkese açık API'den yayımlanmaz.
+Sahnede kısaltılmış ad, yönetici panelinde yetkiye uygun görünüm önerilir.
+
+6. GÜVENİLİR İŞLEM VE SENKRONİZASYON
+Tek hak kuralı tarayıcı çerezi, IP veya yalnızca düğmeyi kapatmaya dayanmaz.
+İşlem D1'da benzersiz kayıt ve koşullu güncellemeyle korunur.
+Çekiliş ve yedek atamasında yarış durumlarına dayanıklı atomik yazma
+ve yinelenen istekleri aynı sonuca bağlama tasarlanır.
+Rastgele seçim sunucuda güvenli rastgelelik kullanılarak yapılır.
+İlk sürümde ekran güncellemeleri kontrollü aralıklarla alınabilir.
+Her telefonun sık sık tam listeyi sorgulaması yerine sınırlı durum
+yanıtları kullanılır. Daha yoğun kullanımda canlı iletişim değerlendirilir.
+
+7. VERİNİN KALICILIĞI
+Katılımcılar, onaylar, sonuçlar ve yedek hareketleri D1'da tutulur.
+Tarayıcı depolaması yalnızca tercih/oturum gibi yardımcı işler içindir.
+Üretim verisi GitHub dosyalarına veya Actions çıktısına yazılmaz.
+Veri dışa aktarma, silme ve yedekten geri dönme adımları kurulum
+dokümanında tarif edilmelidir. Saklama süresi organizatörle belirlenir.
+
+8. MALİYET VE YAYIN
+İlk pilot ücretsiz kotalara uygun tasarlanabilir; sınırsız kullanım
+veya her ölçekte sıfır maliyet sözü verilmez. Güncel Workers/D1
+kotaları ve mevcut hesaptaki toplam kullanım yayından önce kontrol edilir.
+Katılımcı kamera erişimi ve güvenli bilet işlemleri için HTTPS kullanılır.
+Workers ve D1 bağlantısı, veri göçleri ve yönetici erişimi kurulum
+kılavuzunda açıklanır. Kaynak kodu public olsa da canlı veri public olmaz.
+
+RESMÎ KAYNAKLAR — 29 KASIM 2026'DA KONTROL EDİLDİ
+[K1] https://developers.cloudflare.com/workers/static-assets/
+[K2] https://developers.cloudflare.com/d1/
+[K3] https://docs.github.com/en/actions/get-started/understand-github-actions

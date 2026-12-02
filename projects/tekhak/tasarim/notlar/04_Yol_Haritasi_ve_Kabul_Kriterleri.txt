@@ -1,0 +1,61 @@
+﻿TEKHAK — GELİŞTİRME YOL HARİTASI
+Bu paket 0. aşamadadır: fikir, kurallar ve görsel taslaklar.
+Geliştirici: Mehmet Ali Güven
+
+AŞAMA 1 — ÜRÜN KARARLARINI TAMAMLAMA
+Katılımcı ve bilet kaynağı, giriş kaydının nasıl geleceği, ödül onay süresi,
+asil/yedek sayıları, yönetici erişimi ve lisans modeli netleştirilir.
+Çıktı: Kısa ürün gereksinimleri ve kabul edilmiş durum akışı.
+
+AŞAMA 2 — ARAYÜZ UYGULAMASI
+Beş görsel temel alınarak yeniden kullanılabilir ekranlar hazırlanır.
+QR salon ekranı, telefonda katılım, yönetim, çark/liste ve ödül onayı.
+Hata, boş liste, geçersiz bilet, kapanmış katılım, pasif kayıt ve
+bağlantı kesintisi durumları ayrıca tasarlanır.
+Çıktı: Örnek verilerle çalışan etkileşimli arayüz.
+
+AŞAMA 3 — WORKERS VE D1
+Veri şeması ve göçleri hazırlanır. Bilet doğrulama, güvenli yönetici
+erişimi, tek kayıt kuralı ve katılım durumları sunucuya bağlanır.
+Çıktı: Birden fazla cihazda aynı veriyi kullanan kalıcı kayıt sistemi.
+
+AŞAMA 4 — ÇEKİLİŞ VE YEDEK
+Aktif listeyi sabitleme, sunucuda rastgele seçim, asil/yedek sıralaması,
+ödül kabulü ve sıradaki yedeğe terfi uygulanır.
+Çıktı: Uçtan uca tamamlanabilen bir çekiliş oturumu.
+
+AŞAMA 5 — DOĞRULAMA VE KÜÇÜK PİLOT
+Önce kontrollü test verisiyle, sonra gönüllü bir organizatörle denenir.
+Kapasite hedefi katılımcı sayısına ve beklenen eş zamanlı isteğe göre
+belirlenir; yalnızca sahte bir performans rakamı yazılmaz.
+Çıktı: Gözlenen sorunlar, gerçek test sonuçları ve düzeltmeler.
+
+AŞAMA 6 — REPO VE SUNUM
+Mehmet Ali Güven geliştirici kredisi, Türkçe/İngilizce README,
+kurulum adımları, seçilmiş lisans, örnek veri ve kısa kullanım videosu.
+Çıktı: Başka ekibin kurup deneyebileceği bir sürüm.
+Mevcut paket için herhangi bir public repo otomatik açılmamıştır.
+
+ANLAMLI KABUL KONTROLLERİ
+1. Aynı bilet iki kez gönderilince mevcut kayıt döner, ikinci hak doğmaz.
+2. Aynı bilet farklı cihazlarda eş zamanlı kullanılsa da tek kayıt kalır.
+3. Farklı yazılmış isim aynı katılımcı kimliğine ikinci hak vermez.
+4. Geçersiz, iptal edilmiş veya başka etkinliğe ait bilet reddedilir.
+5. Ortak etkinlik QR'ı kişisel bilet yerine kullanılamaz.
+6. Kimliği doğrulanmamış kişi başka kaydı aktif/pasif yapamaz.
+7. Katılım kapanınca geç onaylar mevcut çekiliş listesine sızmaz.
+8. Sayfa yenilenince kayıtlar ve sonuçlar korunur.
+9. Asil ve yedek listeleri birbirini tekrar etmez, sıra korunur.
+10. Yetersiz aktif kişi varsa eksik kontenjan açıkça bildirilir.
+11. Asil kabul ederse aynı ödül yedeğe aktarılmaz.
+12. Asil yanıtlamaz/vazgeçerse sıradaki uygun yedek yalnızca bir kez çağrılır.
+13. Çift yönetici tıklaması veya tekrar istek iki ayrı atama üretmez.
+14. Panel kapalıyken çalışması vaat edilen otomasyon gerçekten doğrulanır.
+15. Yetkisiz kişi yönetim API'sine erişemez; katılımcı verileri sızmaz.
+16. Telefon tarayıcısında kod girişi kamera kullanılamadığında da çalışır.
+17. Klavye kullanımı, renk kontrastı, küçük ekran ve projeksiyon okunur.
+18. Yedekler biterse ve bağlantı kesilirse anlamlı durum gösterilir.
+
+MEVCUT PAKETTE YAPILAN KONTROLÜN SINIRI
+Bu ZIP'in dosya bütünlüğü ve görsellerinin açılabilirliği kontrol edilir.
+Yukarıdaki uygulama kontrolleri henüz çalıştırılmış testler değildir.

@@ -8,6 +8,7 @@ I build web and Android applications and am studying for an associate degree in 
 
 | Work | Where to explore it |
 | --- | --- |
+| **New project · TekHak** · QR ticket verification, one entry per attendee and ranked raffle reserves | [Explore and run the project](projects/tekhak/README.en.md) |
 | **MAG TV / NOVA SHARE** · Shared viewing on web, phone and TV | [Web app](https://magtvnova.vercel.app/) · [Room screen](projects/mag-tv/assets/web/03-watch-party.png) |
 | **Blade Agent AI** · n8n, AI and CRM integrations | [Two-minute demo](https://youtu.be/IeyiYTnG1k8) |
 | **MAGUVEN Studio** · Industry-specific websites and client delivery | [Studio and demos](https://maguven.shop/tr/) · [M&A Çelik Yapı](https://macelikyapi.com/) |
