@@ -25,12 +25,14 @@ jobs:
       - name: Start the extracted release and run the regression suite
         run: |
           $dest = Join-Path $env:RUNNER_TEMP 'TekHak Windows test'
-          Expand-Archive -LiteralPath 'dist/TekHak-1.0.0-Windows-x64.zip' -DestinationPath $dest
+          $package = Get-ChildItem -Path 'dist/TekHak-*-Windows-x64.zip'
+          if (@($package).Count -ne 1) { throw 'Expected one TekHak ZIP' }
+          Expand-Archive -LiteralPath $package.FullName -DestinationPath $dest
           Set-Location (Join-Path $dest 'TekHak')
           & '.\calistirici\python.exe' -X utf8 -B -m unittest discover -s testler -v
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v4
         with:
           name: TekHak-Windows-x64
-          path: projects/tekhak/dist/TekHak-1.0.0-Windows-x64.zip
+          path: projects/tekhak/dist/TekHak-*-Windows-x64.zip
           retention-days: 7

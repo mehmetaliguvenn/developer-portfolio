@@ -29,6 +29,8 @@ Paneldeki tam URL’yi kopyala. **Authorization** üstbilgisi **Bearer ANAHTAR**
 
 Başarılı cevap **200** ve **id, external_id, created, status** alanlarını içerir. Aynı giriş tekrarında **created** false olur. Var olan kişinin adı ve katılım kararı korunur. Başlangıç durumu **pending** olur. Katılımcı biletini doğruladıktan sonra kendi kararını verir. Hatalarda JSON içinde **error** açıklaması gelir. **400** geçersiz veri, **401** anahtar hatası, **403** kapalı kaynak, **404** bulunamayan kaynak ve **409** kayıt çakışması veya kapanmış etkinlik anlamına gelir.
 
+Organizatörler farklı bilet sistemlerini bu sözleşmeye uyarlayabilir. Gönderici uygulama kimliği doğrular ve etkinlik boyunca aynı kişiyi aynı `external_id` ile eşler. İlk denemede **Örnek bilet ve QR** ile hazır bir kayıt kullanabilir ya da kendi etkinliğine örnek istemciyle doğrulanmış bir giriş gönderebilirsin.
+
 ### Windows CMD örneği
 
 TekHak klasöründe gerçek URL’yi ve anahtarı ayarlayıp örnek istemciyi çalıştır.
@@ -45,4 +47,6 @@ Başka bir bilgisayardaki yerel sistem Wi-Fi/Ethernet adresini kullanır. Bulutt
 
 **Katılımcılar → CSV içe aktar** yolunda kaynak ve dosyayı seç. Kimlik ve ad sütunlarını eşleştir. Bilet ve etiket sütunları isteğe bağlıdır. UTF-8 metin, virgül, noktalı virgül veya sekme kullanabilirsin. İstek başına sınır 2.000 kayıt ve 2 MB metindir. Çakışma veya geçersiz satır olursa paket bütünüyle geri alınır. [Örnek dosya](ornekler/katilimcilar.csv)
 
-Kişisel QR’ı panelde **Bilet** düğmesiyle yazdırabilir veya bağlantısını sahibine verebilirsin. Harici QR başka bir platformu açıyorsa önce ortak salon QR’ını okut, ardından TekHak sayfasında **QR görseli seç** ile kişisel bilet fotoğrafını kullan. Tarayıcı canlı kameraya izin vermediğinde fotoğraf ve metin seçenekleri kullanılabilir.
+Kişisel QR’ı panelde **Bilet** düğmesiyle yazdırabilir veya bağlantısını sahibine verebilirsin. Harici QR başka bir platformu açıyorsa önce ortak salon QR’ını okut, ardından TekHak sayfasında kişisel QR’ı **Kamerayla çek** veya **QR görseli seç** ile doğrula. Metin kodu da aynı bilet eşleştirmesini kullanır.
+
+Her ödülün adı ve kontenjanı organizatörün çekiliş ayarlarında belirlenir. Kayıt kaynağı değişse de onaylı katılımcı havuzu, tek hak ve ödül başına yedek sırası aynı şekilde işler.

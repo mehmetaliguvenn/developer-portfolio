@@ -2,6 +2,7 @@
 import argparse,hashlib,io,tempfile,urllib.request
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
+from uygulama.core import VERSION
 ROOT=Path(__file__).resolve().parent
 URL='https://www.python.org/ftp/python/3.14.8/python-3.14.8-embed-amd64.zip'
 SHA256='a93abe456ab01bd96d7a085b3cdb6566b3063f4241360d114142fbdb07f0a310'
@@ -30,5 +31,5 @@ def build(runtime,output):
     finally:tmp.unlink(missing_ok=True)
     print(output.name,output.stat().st_size,hashlib.sha256(output.read_bytes()).hexdigest())
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--runtime',type=Path);p.add_argument('--output',type=Path,default=ROOT/'dist'/'TekHak-1.0.0-Windows-x64.zip')
+    p=argparse.ArgumentParser();p.add_argument('--runtime',type=Path);p.add_argument('--output',type=Path,default=ROOT/'dist'/f'TekHak-{VERSION}-Windows-x64.zip')
     a=p.parse_args();build(a.runtime,a.output.resolve())

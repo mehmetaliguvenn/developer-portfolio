@@ -15,13 +15,18 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 APP_ID = 1414024011
-VERSION = '1.0.0'
+VERSION = '0.2.0'
+DB_VERSION = 2
 CODE = re.compile(r'[A-Z0-9][A-Z0-9-]{2,23}\Z')
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,val TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS events(code TEXT PRIMARY KEY,title TEXT NOT NULL,org TEXT NOT NULL,
  state TEXT NOT NULL DEFAULT 'open',mains INTEGER NOT NULL,reserves INTEGER NOT NULL,minutes INTEGER NOT NULL,
  prizes TEXT NOT NULL,created INTEGER NOT NULL,drawn INTEGER,demo INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS prize_groups(
+ event TEXT NOT NULL REFERENCES events ON DELETE CASCADE,
+ position INTEGER NOT NULL,label TEXT NOT NULL,quantity INTEGER NOT NULL CHECK(quantity>0),
+ PRIMARY KEY(event,position));
 CREATE TABLE IF NOT EXISTS sources(event TEXT REFERENCES events ON DELETE CASCADE,id TEXT,label TEXT,
  mode TEXT,arg TEXT,tags TEXT,keyhash TEXT,enabled INTEGER DEFAULT 1,PRIMARY KEY(event,id));
 CREATE TABLE IF NOT EXISTS people(id INTEGER PRIMARY KEY,event TEXT NOT NULL REFERENCES events ON DELETE CASCADE,
@@ -39,7 +44,7 @@ CREATE TABLE IF NOT EXISTS offers(id INTEGER PRIMARY KEY,award INTEGER REFERENCE
 CREATE INDEX IF NOT EXISTS due ON offers(status,due);
 CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY,event TEXT REFERENCES events ON DELETE CASCADE,at INTEGER,action TEXT,detail TEXT);
 PRAGMA application_id=1414024011;
-PRAGMA user_version=1;
+PRAGMA user_version=2;
 """
 def now(): return int(time.time())
 
@@ -76,6 +81,37 @@ def rules(d):
     if not isinstance(p,list) or len(p) not in (1,m): raise Error('Tek ödül adı veya her asil için bir ödül adı gir.')
     return m,r,t,json.dumps([txt(s,'Ödül adı') for s in p],ensure_ascii=False)
 
+def prize_rules(data):
+    if 'prize_groups' not in data:
+        return rules(data), []
+    rows = data['prize_groups']
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 200:
+        raise Error('En az bir ödül ekle.')
+    groups = []
+    labels = []
+    for position, row in enumerate(rows, 1):
+        if not isinstance(row, dict):
+            raise Error('Ödül alanı geçersiz.')
+        name = txt(row.get('label'), 'Ödül adı')
+        quantity = num(row.get('quantity'), 'Ödül kontenjanı', 1, 200)
+        groups.append((position, name, quantity))
+        labels.extend([name] * quantity)
+        if len(labels) > 200:
+            raise Error('Bir etkinlikte toplam ödül kontenjanı 200 kişiyi aşamaz.')
+    count = len(labels)
+    return rules({**data, 'mains': count, 'reserves': count, 'prizes': labels}), groups
+
+def demo_uid(name):
+    normalized = unicodedata.normalize('NFKC', ' '.join(name.split())).casefold()
+    normalized = normalized.replace('i\u0307', 'i').replace('ı', 'i')
+    return 'demo-' + hashlib.sha256(normalized.encode()).hexdigest()
+
+def short_name(name):
+    parts = name.split()
+    if len(parts) < 2:
+        return name
+    return f'{parts[0]} {parts[-1][0]}.'
+
 def one(db,sql,params=(),msg='Kayıt bulunamadı.'):
     row=db.execute(sql,params).fetchone()
     if row is None: raise Error(msg,404)
@@ -92,7 +128,7 @@ class Store:
         self.path.parent.mkdir(exist_ok=True,parents=True)
         with closing(sqlite3.connect(self.path,timeout=15,isolation_level=None)) as db:
             identity=(db.execute('PRAGMA application_id').fetchone()[0],db.execute('PRAGMA user_version').fetchone()[0])
-            if identity not in [(0,0),(APP_ID,1)]: raise Error('Veritabanı bu TekHak sürümüyle uyumlu değil.')
+            if identity not in [(0,0),(APP_ID,1),(APP_ID,DB_VERSION)]: raise Error('Veritabanı bu TekHak sürümüyle uyumlu değil.')
             db.execute('PRAGMA journal_mode=WAL');db.executescript(SCHEMA)
             db.execute("INSERT OR IGNORE INTO meta VALUES('secret',?)",(secrets.token_hex(32),))
             self.key=bytes.fromhex(db.execute("SELECT val FROM meta WHERE key='secret'").fetchone()[0])
@@ -124,20 +160,97 @@ class Store:
         if not CODE.fullmatch(c): raise Error('Etkinlik kodu 3–24 karakter olmalı. A–Z, rakam ve tire kullan.')
         if db.execute('SELECT 1 FROM events WHERE code=?',(c,)).fetchone(): raise Error('Etkinlik kodu kullanılıyor.',409)
         title=txt(d.get('title'),'Etkinlik adı')
+        settings, groups = prize_rules(d)
         db.execute('INSERT INTO events(code,title,org,mains,reserves,minutes,prizes,created,demo) VALUES(?,?,?,?,?,?,?,?,?)',
-                   (c,title,txt(d.get('org',''),'Topluluk',100,True),*rules(d),now(),int(demo)))
+                   (c,title,txt(d.get('org',''),'Topluluk',100,True),*settings,now(),int(demo)))
+        self.save_groups(db, c, groups)
         db.execute("INSERT INTO sources(event,id,label,mode,arg,tags) VALUES(?,'local','TekHak','exact','','[]')",(c,))
         log(db,c,'Etkinlik oluşturuldu',title)
         return c
 
+    @staticmethod
+    def save_groups(db, code, groups):
+        db.execute('DELETE FROM prize_groups WHERE event=?', (code,))
+        db.executemany(
+            'INSERT INTO prize_groups(event,position,label,quantity) VALUES(?,?,?,?)',
+            ((code, *group) for group in groups),
+        )
+
+    @staticmethod
+    def groups(db, code):
+        groups = []
+        start = 1
+        for row in db.execute(
+            'SELECT position,label,quantity FROM prize_groups WHERE event=? ORDER BY position',
+            (code,),
+        ):
+            end = start + row['quantity'] - 1
+            groups.append(dict(row, first=start, last=end))
+            start = end + 1
+        return groups
+
+    def configure(self, db, code, data):
+        if event(db, code)['state'] == 'drawn':
+            raise Error('Çekiliş kesinleşti.', 409)
+        settings, groups = prize_rules(data)
+        db.execute('UPDATE events SET mains=?,reserves=?,minutes=?,prizes=? WHERE code=?', (*settings, code))
+        self.save_groups(db, code, groups)
+        log(db, code, 'Ayarlar güncellendi')
+        return {'ok': True}
+
     def demo(self,db):
         c=self.new_event(db,dict(code='DEMO-'+secrets.token_hex(2).upper(),org='TekHak · Örnek etkinlik',
-            title='Topluluk Buluşması',mains=2,reserves=2,prizes=['Atölye davetiyesi','Topluluk hediyesi']),True)
+            title='Topluluk Buluşması', prize_groups=[
+                {'label': 'Topluluk hediyesi', 'quantity': 1},
+                {'label': 'Atölye davetiyesi', 'quantity': 5},
+            ]),True)
         for i,n in enumerate(['Deniz Yılmaz','Ece Kaya','Selin Arı','Mert Demir','Zeynep Şahin','Arda Işık',
-            'Elif Yıldız','Duru Acar','Eren Çetin','İrem Koç','Ali Erden','Bora Yalın'],1):
-            p=self.checkin(db,c,'local',dict(external_id=f'DEMO-{i:02}',name=n,tags=['Atölye' if i%2 else 'Topluluk']))
-            if i<=8 or i==12: db.execute('UPDATE people SET status=? WHERE id=?',('active' if i<=8 else 'inactive',p['id']))
+            'Elif Yıldız','Duru Acar','Eren Çetin','İrem Koç','Ali Erden','Bora Yalın',
+            'Aslı Kılıç','Tolga Bulut','Defne Sarı','Ozan Akın','Yağmur Tekin','Alp Güneş'],1):
+            p = self.checkin(db, c, 'local', dict(external_id=demo_uid(n), name=n, tags=['Örnek kayıt']))
+            if i <= 14 or i >= 17:
+                db.execute('UPDATE people SET status=? WHERE id=?', ('active' if i <= 14 else 'inactive', p['id']))
         return c
+
+    def demo_join(self, db, code, data):
+        e = event(db, code)
+        if not e['demo']:
+            raise Error('Bu etkinliğe kişisel biletinle giriş yap.', 403)
+        if e['state'] != 'open':
+            raise Error('Katılım kapandı.', 409)
+        first_name = ' '.join(txt(data.get('first_name'), 'Ad', 55).split())
+        last_name = ' '.join(txt(data.get('last_name'), 'Soyad', 55).split())
+        name = txt(f'{first_name} {last_name}', 'Ad soyad')
+        uid = demo_uid(name)
+        if db.execute('SELECT 1 FROM people WHERE event=? AND uid=?', (code, uid)).fetchone():
+            raise Error('Bu ad soyadın demo kaydı var. Mevcut biletinle giriş yapabilirsin.', 409)
+        record = self.checkin(db, code, 'local', dict(external_id=uid, name=name, tags=['Demo girişi']))
+        person = one(db, 'SELECT * FROM people WHERE id=?', (record['id'],))
+        self.vote(db, code, person, True)
+        return dict(self.me(db, code, person), ticket=self.native(person))
+
+    def fill_demo(self, db, code):
+        e = event(db, code)
+        if not e['demo'] or e['state'] != 'open':
+            raise Error('Hazır katılımcılar açık deneme etkinliğine eklenebilir.', 409)
+        active = db.execute(
+            "SELECT COUNT(*) FROM people WHERE event=? AND status='active' AND revoked=0",
+            (code,),
+        ).fetchone()[0]
+        missing = max(0, e['mains'] + e['reserves'] - active)
+        existing = {row[0] for row in db.execute('SELECT uid FROM people WHERE event=?', (code,))}
+        number = 1
+        added = 0
+        while added < missing:
+            name = f'Örnek-{number:03}'
+            number += 1
+            uid = demo_uid(name)
+            if uid in existing:
+                continue
+            record = self.checkin(db, code, 'local', dict(external_id=uid, name=name, tags=['Örnek kayıt']))
+            db.execute("UPDATE people SET status='active' WHERE id=?", (record['id'],))
+            added += 1
+        return {'added': added}
 
     def add_source(self,db,c,d):
         event(db,c);label=txt(d.get('label'),'Kaynak adı',60);mode=d.get('mode','exact')
@@ -245,9 +358,12 @@ class Store:
             log(db,c,'Katılım kapatıldı' if action=='close' else 'Katılım yeniden açıldı')
         return {'state':state}
 
-    def draw(self,db,c):
+    def draw(self,db,c,close=False):
         e=event(db,c)
         if e['state']=='drawn':return {'drawn':e['drawn']}
+        if close and e['state']=='open':
+            self.gate(db,c,'close')
+            e=event(db,c)
         if e['state']!='closed':raise Error('Önce katılımı kapat.',409)
         allids=[r[0] for r in db.execute("SELECT id FROM people WHERE event=? AND status='active' AND revoked=0",(c,))]
         total=e['mains']+e['reserves']
@@ -269,8 +385,14 @@ class Store:
         if not changed:return
         p=one(db,'SELECT name FROM people WHERE id=?',(o['pid'],));log(db,c,{'expired':'Ödül süresi doldu','accepted':'Ödül kabul edildi','declined':'Ödülden vazgeçildi'}[status],p[0])
         if status=='accepted':return
-        nextp=db.execute("""SELECT r.pid,p.name FROM ranks r JOIN people p ON p.id=r.pid WHERE r.event=? AND r.kind='reserve'
-           AND NOT EXISTS (SELECT 1 FROM offers o WHERE o.pid=r.pid) ORDER BY r.n LIMIT 1""",(c,)).fetchone()
+        prize = one(db, 'SELECT slot FROM awards WHERE id=?', (o['award'],))
+        groups = self.groups(db, c)
+        group = next((g for g in groups if g['first'] <= prize['slot'] <= g['last']), None)
+        first, last = (group['first'], group['last']) if group else (1, event(db, c)['reserves'])
+        nextp=db.execute("""SELECT r.pid,p.name FROM ranks r JOIN people p ON p.id=r.pid
+           WHERE r.event=? AND r.kind='reserve' AND r.n BETWEEN ? AND ?
+           AND NOT EXISTS (SELECT 1 FROM offers o WHERE o.pid=r.pid) ORDER BY r.n LIMIT 1""",
+           (c,first,last)).fetchone()
         if nextp:
             db.execute("INSERT INTO offers(award,pid,status,due) VALUES(?,?,'waiting',?)",
                 (o['award'],nextp['pid'],ts+event(db,c)['minutes']*60));log(db,c,'Yedek çağrıldı',nextp['name'])
@@ -293,8 +415,19 @@ class Store:
         ts=now()
         if o['status']=='waiting':self.finish(db,c,o,'expired' if o['due']<=ts else decision,ts)
 
+    def demo_decline(self, db, code, offer_id):
+        if not event(db, code)['demo']:
+            raise Error('Bu işlem örnek etkinlik içindir.', 403)
+        offer_id = num(offer_id, 'Ödül çağrısı', 1, 2**53-1)
+        offer = one(db, """SELECT o.* FROM offers o JOIN awards a ON a.id=o.award
+            JOIN ranks r ON r.pid=o.pid
+            WHERE a.event=? AND o.id=? AND r.kind='main'""", (code, offer_id))
+        self.claim(db, code, {'id': offer['pid']}, {'offer': offer_id, 'decision': 'declined'})
+        return {'ok': True}
+
     def info(self,db,c):
         ev=dict(event(db,c));ev['prizes']=json.loads(ev['prizes'])
+        ev['prize_groups'] = self.groups(db, c)
         counts=dict(active=0,pending=0,inactive=0)
         counts.update(dict(db.execute('SELECT status,COUNT(*) FROM people WHERE event=? GROUP BY status',(c,))))
         ev['counts']=counts
@@ -305,22 +438,45 @@ class Store:
         info=dict(one(db,'SELECT name,status FROM people WHERE id=?',(pid,)))
         r=db.execute('SELECT kind,n FROM ranks WHERE pid=?',(pid,)).fetchone()
         o=db.execute('SELECT o.id,o.status,o.due,a.slot,a.label FROM offers o JOIN awards a ON a.id=o.award WHERE pid=?',(pid,)).fetchone()
-        return dict(**info,event=self.info(db,c),rank=dict(r) if r else None,offer=dict(o) if o else None)
+        info_event = self.info(db,c)
+        rank = dict(r) if r else None
+        if rank:
+            self.label_rank(rank, info_event['prize_groups'])
+        return dict(**info,event=info_event,rank=rank,offer=dict(o) if o else None)
+
+    @staticmethod
+    def label_rank(rank, groups):
+        for group in groups:
+            if group['first'] <= rank['n'] <= group['last']:
+                rank.update(group=group['position'], group_rank=rank['n'] - group['first'] + 1,
+                            prize_label=group['label'])
+                return
 
     def results(self,db,c,public=True):
-        event(db,c)
-        ranks=[dict(r) for r in db.execute("""SELECT r.kind,r.n,p.name,o.status,a.label,a.slot FROM ranks r JOIN people p ON p.id=r.pid
+        e = event(db,c)
+        groups = self.groups(db, c)
+        ranks=[dict(r) for r in db.execute("""SELECT r.kind,r.n,p.name,r.pid AS person_id,o.status,a.label,a.slot FROM ranks r JOIN people p ON p.id=r.pid
           LEFT JOIN offers o ON o.pid=r.pid LEFT JOIN awards a ON a.id=o.award WHERE r.event=? ORDER BY r.kind,r.n""",(c,))]
-        awards=[dict(r) for r in db.execute("""SELECT a.slot,a.label,p.name,o.status,o.due,r.kind,r.n FROM awards a
+        awards=[dict(r) for r in db.execute("""SELECT a.slot,a.label,p.name,o.id AS offer_id,o.status,o.due,r.kind,r.n FROM awards a
           JOIN offers o ON o.id=(SELECT MAX(t.id) FROM offers t WHERE t.award=a.id) JOIN people p ON p.id=o.pid
           JOIN ranks r ON r.pid=o.pid WHERE a.event=? ORDER BY a.slot""",(c,))]
+        for rank in ranks + awards:
+            self.label_rank(rank, groups)
         for a in awards:
             if a['status'] in ('expired','declined'):a.update(status='exhausted',name='')
+        pool = []
+        if e['state'] == 'drawn':
+            pool = [dict(p) for p in db.execute("""SELECT p.id,p.name FROM eligible JOIN people p ON p.id=eligible.pid
+                  WHERE p.event=? ORDER BY p.id""", (c,))]
+        elif not public:
+            pool = [dict(p) for p in db.execute("""SELECT id,name FROM people WHERE event=? AND status='active'
+                  AND revoked=0 ORDER BY id""", (c,))]
         if public:
-            for r in ranks+awards:
-                parts=r['name'].split()
-                if parts:r['name']=parts[0]+(' '+parts[-1][0]+'.' if len(parts)>1 else '')
-        return dict(ranks=ranks,awards=awards)
+            for row in ranks + awards + pool:
+                row['name'] = short_name(row['name'])
+            for row in awards:
+                del row['offer_id']
+        return dict(ranks=ranks,awards=awards,pool=pool)
 
 def read_csv(s):
     if not isinstance(s,str) or len(s)>2_000_000:raise Error('CSV en fazla 2 MB olabilir.')

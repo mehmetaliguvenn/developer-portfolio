@@ -8,7 +8,7 @@ from urllib.parse import urlsplit,parse_qs,urlencode
 APP=Path(__file__).resolve().parent
 sys.path[:0]=[str(APP),str(APP/'vendor'/'qrcode-8.2-py3-none-any.whl')]
 import qrcode
-from core import APP_ID,CODE,VERSION,Error,Store,event,log,now,one,read_csv,rules,source,tags,txt
+from core import APP_ID,CODE,DB_VERSION,VERSION,Error,Store,event,log,now,one,read_csv,source,tags,txt
 
 @functools.lru_cache(maxsize=128)
 def qr(text):
@@ -104,6 +104,9 @@ class Handler(BaseHTTPRequestHandler):
                 with st.tx(post and op!='me') as db:
                     if not post and op=='info':out=st.info(db,c)
                     elif not post and op=='results':out=st.results(db,c)
+                    elif post and op=='demo-join':
+                        self.server.limit((self.client_address[0],c,'demo-join'),True)
+                        out=st.demo_join(db,c,d)
                     elif post and op in ('me','vote','claim'):
                         key=(self.client_address[0],c);self.server.limit(key)
                         try:p=st.identify(db,c,d.get('ticket'))
@@ -142,7 +145,8 @@ class Handler(BaseHTTPRequestHandler):
         st=self.server.store
         if p==['events']:
             if post:return {'code':st.new_event(db,d)}
-            return {'events':[dict(r) for r in db.execute('SELECT code,title FROM events ORDER BY created DESC,rowid DESC')],'bases':self.server.bases}
+            return {'events':[dict(r) for r in db.execute('SELECT code,title FROM events ORDER BY created DESC,rowid DESC')],
+                    'bases':self.server.bases,'version':VERSION}
         if post and p==['demo']:return {'code':st.demo(db)}
         if len(p)<2 or p[0]!='event':raise Error('Yol bulunamadı.',404)
         c=p[1];ev=event(db,c);op='/'.join(p[2:])
@@ -163,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
                     rows.extend([r['uid'],r['name'],r['status'],'|'.join(json.loads(r['tags'])),r['label'],r['revoked']]
                       for r in db.execute('SELECT p.*,s.label FROM people p JOIN sources s ON p.event=s.event AND p.source=s.id WHERE p.event=? ORDER BY p.id',(c,)))
                 elif op=='results.csv':
-                    rows=[['grup','sira','ad','odul','durum']]+[[r['kind'],r['n'],r['name'],r['label'],r['status'] or 'reserve'] for r in st.results(db,c,False)['ranks']]
+                    rows=[['grup','sira','ad','odul','durum']]+[[r['kind'],r['n'],r['name'],r.get('prize_label',r['label']),r['status'] or 'reserve'] for r in st.results(db,c,False)['ranks']]
                 else:rows=[['unix_zaman','islem','detay'],*db.execute('SELECT at,action,detail FROM history WHERE event=? ORDER BY id',(c,))]
                 buf=io.StringIO(newline='');writer=csv.writer(buf,delimiter=';')
                 for row in rows:writer.writerow([("'"+v if isinstance(v,str) and v.lstrip().startswith(('=','@','-','+')) else v) for v in row])
@@ -173,10 +177,10 @@ class Handler(BaseHTTPRequestHandler):
             if op=='sources':return st.add_source(db,c,d)
             if len(p)==4 and p[2]=='source':return st.change_source(db,c,p[3],d.get('action'))
             if op in ('close','reopen'):return st.gate(db,c,op)
-            if op=='draw':return st.draw(db,c)
-            if op=='settings':
-                if ev['state']=='drawn':raise Error('Çekiliş kesinleşti.',409)
-                db.execute('UPDATE events SET mains=?,reserves=?,minutes=?,prizes=? WHERE code=?',(*rules(d),c));log(db,c,'Ayarlar güncellendi');return {'ok':True}
+            if op=='draw':return st.draw(db,c,close=d.get('close') is True)
+            if op=='settings':return st.configure(db,c,d)
+            if op=='demo-decline':return st.demo_decline(db,c,d.get('offer'))
+            if op=='demo-fill':return st.fill_demo(db,c)
             if op=='delete':
                 if d.get('confirm')!=c:raise Error('Etkinlik kodunu yazarak onayla.')
                 db.execute('DELETE FROM events WHERE code=?',(c,));return {'ok':True}
@@ -222,7 +226,11 @@ def restore(src,dst):
     with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
         new=Path(tmp)/'yeni.sqlite3'
         with closing(sqlite3.connect(src.resolve().as_uri()+'?mode=ro',uri=True)) as a,closing(sqlite3.connect(new)) as b:
-            if a.execute('PRAGMA application_id').fetchone()[0]!=APP_ID or a.execute('PRAGMA user_version').fetchone()[0]!=1 or a.execute('PRAGMA integrity_check').fetchall()!=[('ok',)] or a.execute('PRAGMA foreign_key_check').fetchone():raise Error('TekHak yedeği doğrulanamadı.')
+            if (a.execute('PRAGMA application_id').fetchone()[0]!=APP_ID
+                or a.execute('PRAGMA user_version').fetchone()[0] not in (1,DB_VERSION)
+                or a.execute('PRAGMA integrity_check').fetchall()!=[('ok',)]
+                or a.execute('PRAGMA foreign_key_check').fetchone()):
+                raise Error('TekHak yedeği doğrulanamadı.')
             a.backup(b)
         if dst.exists():
             old=dst.with_name('onceki-'+time.strftime('%Y%m%d-%H%M%S')+'-'+secrets.token_hex(2)+'.sqlite3')

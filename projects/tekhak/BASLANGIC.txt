@@ -1,28 +1,35 @@
-﻿TEKHAK 1.0  |  WINDOWS 64 BİT
+﻿TEKHAK 0.2.0 | WINDOWS 64 BİT
 Mehmet Ali Güven · Magüven Studio
 
-1. ZIP dosyasına sağ tıkla, “Tümünü ayıkla”yı seç. Klasörü Belgeler gibi
-   yazabileceğin bir yere çıkar. BASLAT.cmd dosyasına çift tıkla.
-2. Panel tarayıcıda açılır. Açılmazsa CMD penceresindeki “Yönetim”
-   adresini tarayıcıya kopyala. Etkinlik boyunca sunucu penceresini
-   açık, bilgisayarı uyanık tut. Kapatmak için Ctrl+C kullan.
-3. Denemek için “Örnek etkinliği aç”a bas. 12 temsili katılımcı hazırdır.
-   Gerçek etkinliğin için ayrıca “Yeni etkinlik” seç.
-4. Katılımcılar bölümünden kişi ekle veya CSV içe aktar. “Bilet” düğmesi
-   o kişiye özel QR, kod ve bağlantıyı verir. Kişisel bileti sahibine ver.
-5. Salon ve QR bölümünde bilgisayarın Wi-Fi/Ethernet adresini seç.
-   Telefon aynı yerel ağa bağlı olmalı. Telefon kameranla salon QR'ını
-   okut, açılan sayfada kişisel biletini doğrula ve katılım kararını ver.
-6. Çekiliş ve ödüller bölümünde kontenjanları ayarla, katılımı kapat ve
-   çekilişi kesinleştir. Ödülü kabul, vazgeçme ve yedekten çağrı kişisel
-   bilet ekranında görünür. Sonuçlar salon ekranında da güncellenir.
+1. ZIP dosyasına sağ tıkla ve Tümünü ayıkla seçeneğini kullan.
+   BASLAT.cmd dosyasına çift tıkla. Panel açılmazsa CMD'de yazan
+   yönetim adresini tarayıcıya kopyala. Etkinlik boyunca CMD açık kalsın.
 
-Telefondan bağlanırken 127.0.0.1 yalnızca telefonun kendisini gösterir.
-Panelden bilgisayarın ağ adresini kullan. Windows ağ izni sorarsa
-güvendiğin özel ağa izin ver. Misafir Wi-Fi cihazları birbirinden ayırabilir.
-Canlı kamera açılamazsa “QR görseli seç” ile fotoğraf kullan veya kodu yaz.
+2. Demo aç düğmesine bas. Katılım ve çekiliş hazır örnek verilerle açılır.
+   Ad soyadla katıl ile bir deneme bileti al. Tekrar katılmayı dene
+   düğmesine basarak aynı biletin tek hakkını koruduğunu görebilirsin.
+   Örnek bilet ve QR düğmesi ile QR veya kod doğrulamasını da dene.
 
-Kendi sistemini bağlamak için ENTEGRASYON.md dosyasını aç.
-Yedek almak için İşlem geçmişi > Tüm etkinlikleri yedekle.
-Geri yüklemek için sunucuyu kapat, .sqlite3 yedeğini YEDEGI_GERI_YUKLE.cmd
-üzerine bırak. Eski veritabanı tarihli bir dosya olarak korunur.
+3. Ödülleri düzenle bölümünde her hediyeye bir ad ve kişi sayısı yaz.
+   Örneğin 10 kişilik ödül 10 asil ve 10 yedek seçer. Toplam 20 onaylı
+   kişi gerekir. Demoda eksik kalan sayı kadar örnek kişi ekleyebilirsin.
+
+4. Çekilişi başlat. Çarkın yanında her ödülün asil ve yedek sırası görünür.
+   Ödül takibinde Asilin vazgeçmesini dene düğmesine basınca o ödülün
+   sıradaki yedeği çağrılır. Katılımcılar ödül durumunu bilet ekranında görür.
+
+KENDİ ETKİNLİĞİN
+Yeni etkinlik düğmesini kullan. Katılımcıları elle, CSV dosyasından
+veya API üzerinden ekle. Kişiler kendi biletlerini doğrulayıp katılım
+kararını verir. Entegrasyon örnekleri ENTEGRASYON.md dosyasındadır.
+
+TELEFON VE KAMERA
+Telefon bilgisayarla aynı yerel ağa bağlı olmalı. Salon ve QR bölümünde
+bilgisayarın IP adresini seç. Telefonun kamera uygulaması salon QR'ını
+açar. Telefon tarayıcısında canlı tarama için güvenli adres gerekir.
+Yerel HTTP ağında Kamerayla çek, QR görseli seç ya da kod girişi kullanılabilir.
+
+VERİ VE YEDEK
+Veriler veri klasöründe SQLite ile saklanır. İşlem geçmişinden SQLite
+yedeği alabilirsin. Geri yüklemek için TekHak'ı kapat, yedek dosyasını
+YEDEGI_GERI_YUKLE.cmd üzerine bırak ve uygulamayı yeniden aç.

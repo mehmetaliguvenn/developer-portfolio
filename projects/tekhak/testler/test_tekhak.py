@@ -115,5 +115,98 @@ class Raffle(unittest.TestCase):
         self.assertTrue(list(self.folder.glob('onceki-*.sqlite3')))
     def test_demo_isolation_and_delete_confirmation(self):
         c=self.ok('/api/admin/demo',{})['code'];p='/api/admin/event/'+c
-        self.assertEqual(len(self.ok(p)['people']),12);self.assertEqual(self.req(p+'/delete',dict(confirm='X'))[0],400)
+        demo=self.ok(p)
+        self.assertEqual(demo['event']['counts'],dict(active=14,pending=2,inactive=2))
+        self.assertEqual([g['quantity'] for g in demo['event']['prize_groups']],[1,5])
+        self.assertEqual(self.req(p+'/delete',dict(confirm='X'))[0],400)
         self.ok(p+'/delete',dict(confirm=c));self.assertEqual(self.req(p)[0],404);self.assertFalse(self.ok(self.a())['people'])
+
+    def test_demo_enrollment_reuses_the_ticket_and_does_not_open_real_events(self):
+        c=self.ok('/api/admin/demo',{})['code']
+        root='/api/public/'+c+'/'
+        names=dict(first_name='İpek Naz',last_name='Işık')
+        self.assertEqual(self.req(self.p('demo-join'),names)[0],403)
+        joined=self.ok(root+'demo-join',names)
+        identical=dict(first_name=' ipek  NAZ ',last_name='ışık')
+        self.assertEqual(self.req(root+'demo-join',identical)[0],409)
+        ticket=joined['ticket']
+        self.assertEqual(self.ok(root+'vote',dict(ticket=ticket,active=True))['status'],'active')
+        self.assertEqual(self.ok(root+'me',dict(ticket=self.s.loop+'/katil/'+c+'#b='+ticket))['name'],'İpek Naz Işık')
+        self.assertEqual(self.ok(root+'info')['counts']['active'],15)
+        self.assertEqual(self.ok(root+'vote',dict(ticket=ticket,active=False))['status'],'inactive')
+
+    def test_prize_quantities_keep_reserve_queues_separate(self):
+        groups=[dict(label='Kitap',quantity=1),dict(label='Atölye',quantity=5)]
+        self.ok(self.a('settings'),dict(prize_groups=groups,minutes=2))
+        self.assertEqual(self.req(self.a('draw'),dict(close=True))[0],409)
+        self.assertEqual(self.ok(self.a())['event']['state'],'open')
+        for i in range(13):
+            self.person(i)
+            self.vote(i)
+        self.ok(self.a('draw'),dict(close=True))
+        results=self.ok(self.a())['results']
+        self.assertEqual(len(results['pool']),13)
+        self.assertEqual(len({row['person_id'] for row in results['ranks']}),12)
+        queues={}
+        for position,group in enumerate(groups,1):
+            for kind in ('main','reserve'):
+                rows=[row for row in results['ranks'] if row['group']==position and row['kind']==kind]
+                self.assertEqual([row['group_rank'] for row in rows],list(range(1,group['quantity']+1)))
+                self.assertTrue(all(row['prize_label']==group['label'] for row in rows))
+                queues[position,kind]=rows
+        main1=queues[1,'main'][0]
+        reserve1=queues[1,'reserve'][0]
+        main2=queues[2,'main'][0]
+        reserve2=queues[2,'reserve'][0]
+        self.assertEqual(self.req(self.a('demo-decline'),dict(offer=results['awards'][0]['offer_id']))[0],403)
+        self.claim(main1,'declined')
+        self.assertEqual(self.ok(self.p('me'),dict(ticket=self.tkt(reserve1)))['offer']['label'],'Kitap')
+        self.claim(reserve1,'declined')
+        self.assertIsNone(self.ok(self.p('me'),dict(ticket=self.tkt(reserve2)))['offer'])
+        self.claim(main2,'declined')
+        self.assertEqual(self.ok(self.p('me'),dict(ticket=self.tkt(reserve2)))['offer']['label'],'Atölye')
+
+    def test_demo_decline_cannot_move_two_reserves_for_one_action(self):
+        code=self.ok('/api/admin/demo',{})['code']
+        path='/api/admin/event/'+code
+        self.ok(path+'/draw',dict(close=True))
+        awards=self.ok(path)['results']['awards']
+        demo_offer=awards[1]['offer_id']
+        self.ok(path+'/demo-decline',dict(offer=demo_offer))
+        self.ok(path+'/demo-decline',dict(offer=demo_offer))
+        after=self.ok(path)['results']
+        self.assertEqual(after['awards'][0]['kind'],'main')
+        self.assertEqual(after['awards'][1]['kind'],'reserve')
+        self.assertEqual(after['awards'][1]['group_rank'],1)
+        self.assertEqual(sum(r['status']=='waiting' for r in after['ranks'] if r['kind']=='reserve'),1)
+
+    def test_configurable_hundred_person_prize_and_demo_pool(self):
+        self.assertEqual(self.req(self.a('demo-fill'),{})[0],409)
+        code=self.ok('/api/admin/demo',{})['code']
+        path='/api/admin/event/'+code
+        self.ok(path+'/settings',dict(prize_groups=[dict(label='Konferans bileti',quantity=100)],minutes=2))
+        self.assertEqual(self.ok(path+'/demo-fill',{})['added'],186)
+        self.assertEqual(self.ok(path+'/demo-fill',{})['added'],0)
+        self.ok(path+'/draw',dict(close=True))
+        results=self.ok(path)['results']
+        self.assertEqual(len(results['pool']),200)
+        self.assertEqual(len(results['awards']),100)
+        for kind in ('main','reserve'):
+            rows=[row for row in results['ranks'] if row['kind']==kind]
+            self.assertEqual([row['group_rank'] for row in rows],list(range(1,101)))
+
+    def test_v1_backup_migrates_without_resetting_event_or_ticket(self):
+        self.person(2)
+        old=self.folder/'old.sqlite3'
+        old.write_bytes(self.ok('/api/admin/backup',raw=True))
+        with closing(sqlite3.connect(old)) as db:
+            db.execute('DROP TABLE prize_groups')
+            db.execute('PRAGMA user_version=1')
+            db.commit()
+        new=self.folder/'restored-v1.sqlite3'
+        restore(old,new)
+        migrated=Store(new)
+        with migrated.tx() as db:
+            self.assertEqual(migrated.identify(db,self.c,'B-2')['name'],'Kişi 2')
+            self.assertEqual(migrated.info(db,self.c)['prize_groups'],[])
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)

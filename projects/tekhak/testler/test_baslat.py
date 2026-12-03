@@ -38,7 +38,7 @@ class Launcher(unittest.TestCase):
                                 if db.execute("SELECT 1 FROM offers WHERE status='expired'").fetchone():break
                             time.sleep(.1)
                         else:self.fail('Arka plan zamanlayıcısı çalışmadı.')
-                    result=call('/api/public/'+code+'/results');self.assertEqual(result['awards'][0]['kind'],'reserve');self.assertEqual(len(result['ranks']),4)
+                    result=call('/api/public/'+code+'/results');self.assertEqual(result['awards'][0]['kind'],'reserve');self.assertEqual(len(result['ranks']),12)
                 finally:
                     if proc.poll() is None:
                         if os.name=='nt':subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],capture_output=True)
