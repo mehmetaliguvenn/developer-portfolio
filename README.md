@@ -27,6 +27,10 @@ Masaüstünde film adaylarıyla oda sohbeti yan yana duruyor. Telefonda içeriğ
 
 ![NOVA SHARE’de oylanan film, diğer adaylar ve oda sohbeti](projects/mag-tv/assets/web/02-group-voting.png)
 
+**Yeni tasarım · MAG TV 3.8**
+
+![MAG TV 3.8 NOVA SHARE ekran paylaşımı ve oda sohbeti](projects/mag-tv/assets/web/nova-share-3-8-new-design.png)
+
 [Telefonda oda kurma](projects/mag-tv/assets/mobile/04-nova-share.jpg) · [Web’de ortak oynatıcı](projects/mag-tv/assets/web/03-watch-party.png) · [Görüntü ayarları](projects/mag-tv/assets/web/04-enhancement.png)
 
 ### Hangi kod nerede çalışıyor?
