@@ -8,17 +8,19 @@ Web ve Android uygulamaları geliştiriyorum. Bilişim Güvenliği ön lisans ö
 
 ## MAG TV · Birlikte izlemenin yeni yüzü
 
-[![MAG TV Web 4.1.2 — Crystal Glass katalog ve dikey gezinme](projects/mag-tv/assets/v4.1.2/web-home.webp)](projects/mag-tv/README.md)
+**Web 4.2.0 · Android / Android TV 4.2** — NOVA Orbit & NOVA Alignment
 
-*MAG TV Web 4.1.2 · NOVA Crystal Glass · Gerçek uygulama arayüzü, örnek katalog.*
+| Web · NOVA Orbit | Android TV · NOVA Alignment |
+| :---: | :---: |
+| [![MAG TV Web 4.2.0 — katalog](projects/mag-tv/assets/v4.2/web-home.webp)](projects/mag-tv/README.md) | [![MAG TV Android TV 4.2 — katalog](projects/mag-tv/assets/v4.2/android-tv-home.webp)](projects/mag-tv/README.md) |
 
-**NOVA SHARE**, arkadaşlarla film seçip aynı anda izlemek, sohbet etmek ve ekran paylaşmak için geliştirdiğim deneyim. Web, Android telefon ve Android TV’nin 4.1.2 sürümlerinde görsel bütünlüğü yeniden ele aldım: daha saydam cam katmanları, zarif ışık geçişleri, sade kontroller ve ekranı içeriğe bırakan bir düzen.
+**NOVA SHARE**, arkadaşlarla film seçip aynı anda izlemek, sohbet etmek ve ekran paylaşmak için geliştirdiğim deneyim. 4.2 güncellemesinde web arayüzünü kristal mavi NOVA Orbit tasarımı, Android arayüzünü ise canlı kozmik arka plan, daha tutarlı kart hizası ve dengeli oynatıcı yerleşimiyle yeniledim.
 
-Web’de dikey yan menü korunurken TV’de kumandaya uygun yatay gezinme, telefonda dokunmaya uygun alt menü kullanılıyor. **MAG Search 0.1.6** ile tarayıcıdaki uyumlu bir video kaynağını kullanıcının seçimiyle MAG TV’ye aktarmak veya katalogda arama başlatmak mümkün.
+Web’de tam ekran oynatıcı kontrolleri boşta otomatik gizleniyor ve fare hareketiyle yeniden görünüyor; oynatma tuşları ortada, oda araçları sağda. Android telefon ve TV’de altyazılar görünür video alanına göre konumlanıyor, oynatıcı kontrolleri simetrik yerleşiyor ve kumanda/dokunma gezinmesi korunuyor.
 
-Android oynatıcıda **Media3 ve ExoPlayer**, oda üyeliği ve oylamada **PostgreSQL**, sesli görüşme ve ekran paylaşımında **WebRTC** kullandım.
+**Media3 / ExoPlayer · Java ve Kotlin · JavaScript / Vite · WebRTC · PostgreSQL / Supabase**
 
-[**Yeni ekranlar ve teknik kararlar**](projects/mag-tv/README.md) · [Web uygulamasını aç](https://firstatkoru.vercel.app/) · [NOVA SHARE](projects/mag-tv/assets/v4.1.2/web-nova-share.webp) · [Android TV](projects/mag-tv/assets/v4.1.2/android-tv-home.webp) · [Android telefon](projects/mag-tv/assets/v4.1.2/android-mobile-home.webp)
+[**4.2 ekranları ve sürüm değişiklikleri**](projects/mag-tv/README.md) · [Web uygulamasını aç](https://firstatkoru.vercel.app/) · [Android telefon](projects/mag-tv/assets/v4.2/android-mobile-home.webp) · [Android TV diziler](projects/mag-tv/assets/v4.2/android-tv-series.webp)
 
 ## Diğer projeler
 

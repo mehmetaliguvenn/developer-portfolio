@@ -8,17 +8,19 @@ I build web and Android applications and study information security in an associ
 
 ## MAG TV · A new face for watching together
 
-[![MAG TV Web 4.1.2 — Crystal Glass catalogue and vertical navigation](projects/mag-tv/assets/v4.1.2/web-home.webp)](projects/mag-tv/README.en.md)
+**Web 4.2.0 · Android / Android TV 4.2** — NOVA Orbit & NOVA Alignment
 
-*MAG TV Web 4.1.2 · NOVA Crystal Glass · Actual application interface, sample catalogue.*
+| Web · NOVA Orbit | Android TV · NOVA Alignment |
+| :---: | :---: |
+| [![MAG TV Web 4.2.0 — catalogue](projects/mag-tv/assets/v4.2/web-home.webp)](projects/mag-tv/README.en.md) | [![MAG TV Android TV 4.2 — catalogue](projects/mag-tv/assets/v4.2/android-tv-home.webp)](projects/mag-tv/README.en.md) |
 
-I built **NOVA SHARE** to choose films with friends, watch in sync, chat and share a screen. In version 4.1.2 for web, Android phones and Android TV, I revisited the visual language: clearer glass layers, subtle highlights, simpler controls and a layout that gives the content room to breathe.
+I built **NOVA SHARE** to choose films with friends, watch in sync, chat and share a screen. Version 4.2 introduces the crystal-blue NOVA Orbit design on the web and a more vivid cosmic background, consistent catalogue-card alignment and balanced player layout on Android.
 
-The web keeps its vertical sidebar, Android TV uses remote-friendly horizontal navigation, and phones use a touch-friendly bottom bar. **MAG Search 0.1.6** lets users explicitly transfer a compatible video source from a browser tab to MAG TV or start a catalogue search.
+On the web, fullscreen controls automatically hide while idle and reappear on pointer movement; transport controls stay centred, with room tools on the right. On Android phones and TVs, subtitles follow the visible video area, player controls use symmetric spacing and remote/touch navigation is preserved.
 
-I used **Media3 and ExoPlayer** for the Android player, **PostgreSQL** for room membership and voting, and **WebRTC** for voice and screen sharing.
+**Media3 / ExoPlayer · Java and Kotlin · JavaScript / Vite · WebRTC · PostgreSQL / Supabase**
 
-[**New screens and engineering decisions**](projects/mag-tv/README.en.md) · [Open the web app](https://firstatkoru.vercel.app/) · [NOVA SHARE](projects/mag-tv/assets/v4.1.2/web-nova-share.webp) · [Android TV](projects/mag-tv/assets/v4.1.2/android-tv-home.webp) · [Android phone](projects/mag-tv/assets/v4.1.2/android-mobile-home.webp)
+[**4.2 screenshots and release changes**](projects/mag-tv/README.en.md) · [Open the web app](https://firstatkoru.vercel.app/) · [Android phone](projects/mag-tv/assets/v4.2/android-mobile-home.webp) · [Android TV series](projects/mag-tv/assets/v4.2/android-tv-series.webp)
 
 ## More projects
 

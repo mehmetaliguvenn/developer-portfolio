@@ -2,73 +2,76 @@
 
 # MAG TV · NOVA SHARE
 
-**Web 4.1.2 · Android ve Android TV 4.1.2 · MAG Search 0.1.6** &nbsp; [Web uygulamasını aç](https://firstatkoru.vercel.app/)
+**Web 4.2.0 · Android / Android TV 4.2 (420000)** · 29 Aralık 2026 &nbsp; [Web uygulamasını aç](https://firstatkoru.vercel.app/)
 
-MAG TV’de film ve dizi keşfi, canlı TV, bölüm takibi ve birlikte izleme deneyimini tek bir arayüzde birleştirdim. **4.1.2 ile tasarımın merkezine içerik, saydamlık ve görsel ahengi aldım.** Koyu, opak kutular yerine arka planın ışığını geçiren berrak cam yüzeyler; ince kenar vurguları, dengeli boşluklar ve sakin mavi tonlar kullandım.
+MAG TV’de film ve dizi keşfini, canlı TV’yi, izleme takibini ve arkadaşlarla birlikte izlemeyi tek deneyimde birleştirdim. 4.2 sürümünde tasarımın yanı sıra oynatıcı yerleşimi, altyazı hizalaması, gezinme ve tam ekran davranışını geliştirdim.
 
-![MAG TV Web 4.1.2: dikey menü, saydam cam kontrolleri ve örnek film kataloğu](assets/v4.1.2/web-home.webp)
+## Web 4.2.0 · NOVA Orbit
 
-*Görüntüler, Web 4.1.2’nin gerçek derlenmiş arayüzü ve Android 4.1.2’nin paketlenmiş WebView arayüzü tarayıcıda çalıştırılarak alındı. Katalog, kaynaklar, sohbet ve katılımcılar gösterim verileridir. Bunlar fiziksel Android TV’den çekilmiş fotoğraflar veya canlı yayın kanıtı değildir.*
+![MAG TV Web 4.2.0: kristal mavi arayüz, yan menü ve katalog](assets/v4.2/web-home.webp)
 
-## Crystal Glass · Ekranlar arasında tek tasarım dili
+- Kristal mavi NOVA SHARE kimliği, orbital logo, sinema arka planı ve düşük maliyetli ortam hareketleri.
+- Tam ekranda kontroller boşta otomatik gizleniyor; fare hareketiyle yeniden açılıyor. 10 saniye geri/ileri ve oynat/duraklat ortada, oda araçları sağda.
+- Tam genişlikte zaman çizelgesi, video oranını koruyan varsayılan görünüm ve isteğe bağlı ekranı doldurma.
+- Sesli açılış videosu, atlama seçeneği ve tarayıcı otomatik oynatma kısıtladığında açıkça sesli başlatma seçeneği.
+- Uyumlu medya kaynağı seçimi ve oynatıcıya aktarımında kaynak bilgileri korunuyor; geç gelen yanıtların yeni seçimi ezmesi engelleniyor.
 
-Web’de dikey yan menüyü korudum. Arama, içerik kartları, ayarlar, diyaloglar, oynatıcı kontrolleri ve NOVA SHARE panelleri aynı cam malzemeyi kullanıyor. Görsel ağırlığı azaltırken metin kontrastını ve seçili durumların okunabilirliğini korudum. Videonun kendisini karartmadan, yüksek maliyetli canlı bulanıklığı sınırlayan statik geçişler ve düşük maliyetli yüzeyler tercih ettim.
+| Telefon tarayıcısı |
+| :---: |
+| [![Web 4.2.0 mobil yerleşim](assets/v4.2/web-mobile.webp)](assets/v4.2/web-mobile.webp) |
 
-| Arama | Ayarlar |
+Web görüntüleri, son 4.2.0 GitHub Actions arayüz çalışmasından alınmıştır; katalog gösterim verisidir.
+
+## Android TV 4.2 · NOVA Alignment & Motion
+
+![Android TV 4.2: kumanda dostu üst gezinme, sinematik katalog ve kozmik atmosfer](assets/v4.2/android-tv-home.webp)
+
+- Oynatıcı kontrollerinde simetrik güvenli alanlar, merkezlenmiş tuşlar ve zaman etiketleri.
+- Altyazı alanı tam ekranın değil, görünür video alanının boyutuna göre yerleşiyor; video yüzeyi yeniden kurulmadan çalışılıyor.
+- Katalog kapakları hizalandı, iki satırlık başlık alanları tutarlılaştırıldı; kart sayıları ve oranları korundu.
+- Daha canlı NOVA atmosferi, sınırlı kaydırma paralaksı, kısa ışık vurguları ve azaltılmış hareket / TV güç politikası desteği.
+- Yıldız biçimli sarma göstergesi ve 10 saniyelik görsel geri bildirim korundu.
+
+![Android TV 4.2: diziler kataloğunda tutarlı kart ve başlık yerleşimi](assets/v4.2/android-tv-series.webp)
+
+## Android telefon 4.2 · Dokunmaya uygun NOVA
+
+| Ana sayfa | Canlı TV |
 | :---: | :---: |
-| [![Yeni Web arama penceresi](assets/v4.1.2/web-search.webp)](assets/v4.1.2/web-search.webp) | [![Yeni Web ayar ekranı](assets/v4.1.2/web-settings.webp)](assets/v4.1.2/web-settings.webp) |
+| [![Android telefon 4.2 ana sayfa](assets/v4.2/android-mobile-home.webp)](assets/v4.2/android-mobile-home.webp) | [![Android telefon 4.2 canlı TV arayüzü](assets/v4.2/android-mobile-live.webp)](assets/v4.2/android-mobile-live.webp) |
+
+Android ekranları, 4.2 APK’sındaki gerçek WebView varlıkları ve yerel örnek katalogla tarayıcıda görüntülendi. TV için 1440×810 (16:9), telefon için 390×844 görünüm alanı kullanıldı. Android'in doğal oynatıcısı, fiziksel TV performansı veya üçüncü taraf yayınlarının çalışması bu görüntülerle doğrulanmış sayılmaz.
 
 ## NOVA SHARE · Bir ekran, aynı an
 
-![NOVA SHARE 4.1.2: sinema bekleme ekranı, sohbet ve görüşme kontrolleri](assets/v4.1.2/web-nova-share.webp)
+Oda üyeliği, senkron oynatma, sohbet, kişiye özel ses kontrolleri ve ekran paylaşımı korunuyor. Oda sahibi katılımı onaylayabiliyor, paylaşım izinlerini yönetebiliyor ve paylaşımı durdurabiliyor. Film önerisi ve oylamada katılımcı başına bir kayıt için PostgreSQL benzersiz anahtarı ve çakışma yönetimi; oda değişikliklerini aktarmak için Supabase Realtime kullanıyorum.
 
-Oda içindeki sohbeti, kişiye özel ses kontrollerini ve ekran paylaşımı durumlarını sade, saydam panellerle bir araya getirdim. Oda sahibi katılımı onaylayabiliyor, ekran paylaşımı izinlerini yönetebiliyor ve paylaşımı durdurabiliyor. WebRTC ile ses ve ekran paylaşımı, Cloudflare TURN ile gerektiğinde medya aktarımı için röle bağlantısı sağlanıyor.
-
-Birlikte film seçiminde kullanıcılar öneride bulunup oy verebiliyor. Üyeliği PostgreSQL fonksiyonlarıyla denetledim; her katılımcı ve film çifti için tek bir oy kaydı tutmak üzere benzersiz anahtar ve `ON CONFLICT` kullandım. Supabase Realtime ile değişiklikleri odadaki cihazlara ilettim.
-
-## Android TV · Büyük ekran için yeniden düzenlenen arayüz
-
-![Android TV 4.1.2: yatay kumanda dostu gezinme, geniş film kapağı ve saydam içerik kartları](assets/v4.1.2/android-tv-home.webp)
-
-TV’de kumandanın yön tuşlarıyla erişilebilen yatay gezinmeyi korudum, yinelenen yan paneli kaldırdım. Film görseline daha geniş alan bıraktım. Seçili kartın odak çerçevesi ve ana menünün aktif durumu, kumandayla hangi öğenin açılacağını gösteriyor.
-
-![Android TV 4.1.2: diziler ve kumanda odağı](assets/v4.1.2/android-tv-series.webp)
-
-## Android telefon · Aynı ahenk, dokunmaya uygun düzen
-
-| Ana sayfa | Canlı TV | MAG Search 0.1.6 · Tarayıcı eklentisi |
-| :---: | :---: | :---: |
-| [![Android mobil ana sayfa](assets/v4.1.2/android-mobile-home.webp)](assets/v4.1.2/android-mobile-home.webp) | [![Android canlı TV](assets/v4.1.2/android-mobile-live.webp)](assets/v4.1.2/android-mobile-live.webp) | [![MAG Search eklentisi, uyumlu kaynak ve dil etiketleri](assets/v4.1.2/mag-search-extension.webp)](assets/v4.1.2/mag-search-extension.webp) |
-
-Mobilde içerik görseli, dokunmaya uygun kontroller ve alt menü aynı görsel dili sürdürüyor. Android oynatıcıda kaynakların sağladığı Türkçe/İngilizce ses ve altyazı bilgilerini ayırt etmeyi, altyazıyı ekranın alt sınırından daha okunabilir bir konuma taşımayı hedefledim. Dil bilgisi doğrulanmadığında kesin bir etiket oluşturulmuyor.
-
-**MAG Search 0.1.6** ile kullanıcı, seçili HTTPS sekmesinde uyumlu video aktarımını açıkça başlatabiliyor veya film/dizi adını MAG TV kataloğuna taşıyabiliyor. Aramada kısa gecikme, tekrar eden istekleri birleştirme, sınırlı önbellek ve yinelenen sonuçları temizleme kullandım. Oturum gerektiren, korumalı veya uyumsuz tüm kaynakların oynatılacağı garanti edilmez.
+**MAG Search 0.1.6**, kullanıcının seçtiği uyumlu tarayıcı sekmesinden medya kaynağı aktarma veya katalogda arama başlatma akışını destekliyor. Korumalı, oturuma bağlı ya da uyumsuz kaynakların oynatılması garanti edilmiyor.
 
 ## Teknik yaklaşım
 
 - Android: Java 17, Kotlin, WebView ve Media3/ExoPlayer; görüntü işleme için C++ ve GLSL.
 - Web: JavaScript, Vite, HLS oynatma, erişilebilir ve duyarlı CSS.
 - Birlikte izleme: PostgreSQL, Supabase Realtime, WebRTC ve TURN.
-- Oynatma senkronizasyonu: küçük zaman farklarında geçici hız düzeltmesi, büyük farklarda hedef sahnenin yüklenmesini bekleyen konum düzeltmesi.
-- Performans: katmanlı cam tasarımını video çözme ve görüntü işleme hattından ayrı tuttum; TV’de canlı bulanıklığın maliyetini sınırladım.
+- Senkronizasyon: küçük zaman farklarında geçici hız düzeltmesi, büyük farklarda hedef konumun yüklenmesini bekleyen düzeltme.
+- Performans: cam katmanları video çözme hattından ayrı; sürekli animasyon yerine sınırlandırılmış, kısa hareketler.
 
-Önceki 3.9.6 sürümündeki Dengeli görüntü işleme profili çalışmasında, 720p’den 1080p’ye ölçekleme için çizim planı 12 yerine 8 geçiş öngörüyor; hesaplanan ara doku belleği 111 MiB’den 84 MiB’ye iniyordu. Bunlar planlama değerleridir, fiziksel cihazda ölçülmüş kare hızı veya bellek sonuçları değildir.
+## Sürüm doğrulaması
 
-## 4.1.2 doğrulama
-
-| Alan | Yerel sonuç |
+| Alan | Doğrulama kapsamı |
 | --- | --- |
-| Web | 193 birim testi geçti; derleme başarılı. |
-| Web tarayıcı | Katalog, mobil görünüm, senkron oynatma kontrolleri, oda izinleri, odak ve arama aktarımı senaryoları kontrol edildi. |
-| Android | 137 Python testi geçti; hibrit/JVM ve JavaScript kontrol senaryoları da çalıştırıldı. |
-| Android arayüz | Telefon ve TV için 360×800, 390×844, 960×540, 1280×720 ve 1920×1080 katalog kontrolleri gerçekleştirildi. |
-
-Fiziksel cihaz performansı ve tüm üçüncü taraf kaynakları ayrı doğrulama gerektirir.
+| Web 4.2.0 | Sürüm kaydında üretim derlemesi ve 195 birim testi başarılı; Chromium katalog, oynatma, açılış videosu, oda ve tam ekran kontrolleri yerel test verileriyle kontrol edildi. |
+| Android 4.2 | İmzalı APK paketi hazırlandı. Portföy için APK'daki gerçek WebView arayüzü örnek verilerle görüntülendi. |
+| Fiziksel cihazlar | Gerçek TV/telefon oynatma performansı, altyazının doğal oynatıcıdaki konumu ve üçüncü taraf kaynaklar ayrı cihaz doğrulaması gerektirir. |
 
 <details>
-<summary>Önceki sürüm arşivi · 3.9 / 3.9.6</summary>
+<summary>Önceki sürüm arşivi · 4.1.2 ve 3.9.6</summary>
 
-[Film oylaması](assets/web/voting.webp) · [Odaya erişim](assets/web/access.webp) · [Katılımcılar](assets/web/participants.webp) · [Oda ayarları](assets/web/room-settings.webp) · [Eski TV diziler görünümü](assets/tv/series.webp)
+**4.1.2 · NOVA Crystal Glass:** [Web katalog](assets/v4.1.2/web-home.webp) · [NOVA SHARE](assets/v4.1.2/web-nova-share.webp) · [Web arama](assets/v4.1.2/web-search.webp) · [Web ayarları](assets/v4.1.2/web-settings.webp) · [Android TV](assets/v4.1.2/android-tv-home.webp) · [TV dizileri](assets/v4.1.2/android-tv-series.webp) · [Android mobil](assets/v4.1.2/android-mobile-home.webp) · [Canlı TV](assets/v4.1.2/android-mobile-live.webp) · [MAG Search eklentisi](assets/v4.1.2/mag-search-extension.webp)
+
+**3.9 / 3.9.6:** [Film oylaması](assets/web/voting.webp) · [Odaya erişim](assets/web/access.webp) · [Katılımcılar](assets/web/participants.webp) · [Oda ayarları](assets/web/room-settings.webp) · [Eski TV diziler görünümü](assets/tv/series.webp)
+
+3.9.6 Dengeli görüntü işleme profilinin 720p → 1080p çizim planı 12'den 8 geçişe, hesaplanan ara doku belleği 111 MiB'den 84 MiB'ye indirilmişti. Bunlar planlama değerleridir, fiziksel cihazda ölçülmüş FPS veya bellek sonuçları değildir.
 
 </details>
 
