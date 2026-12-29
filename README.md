@@ -6,17 +6,19 @@ Web ve Android uygulamaları geliştiriyorum. Bilişim Güvenliği ön lisans ö
 
 [**MAG TV ekranları**](projects/mag-tv/README.md) · [TekHak kaynak kodu](projects/tekhak/README.md) · [Blade Agent AI demosu](https://youtu.be/IeyiYTnG1k8) · [Yayımladığım siteler](https://maguven.shop/tr/canli-siteler/)
 
-## MAG TV · Birlikte izleme
+## MAG TV · Birlikte izlemenin yeni yüzü
 
-[![MAG TV Web 3.9’da ekran paylaşımı, oda sohbeti ve görüşme kontrolleri](projects/mag-tv/assets/web/nova-share.webp)](projects/mag-tv/README.md)
+[![MAG TV Web 4.1.2 — Crystal Glass katalog ve dikey gezinme](projects/mag-tv/assets/v4.1.2/web-home.webp)](projects/mag-tv/README.md)
 
-*NOVA SHARE · Web 3.9 · Örnek katılımcılarla ekran paylaşımı ve oda sohbeti.*
+*MAG TV Web 4.1.2 · NOVA Crystal Glass · Gerçek uygulama arayüzü, örnek katalog.*
 
-**NOVA SHARE** ile arkadaşlar film seçip birlikte izleyebiliyor. Bir izleyicinin bağlantısı yavaşlarsa web oynatıcısı küçük zaman farklarını oynatma hızını geçici olarak değiştirerek kapatıyor. Fark büyürse doğru sahneye geçmeden önce o bölümün yüklenmesini bekliyor.
+**NOVA SHARE**, arkadaşlarla film seçip aynı anda izlemek, sohbet etmek ve ekran paylaşmak için geliştirdiğim deneyim. Web, Android telefon ve Android TV’nin 4.1.2 sürümlerinde görsel bütünlüğü yeniden ele aldım: daha saydam cam katmanları, zarif ışık geçişleri, sade kontroller ve ekranı içeriğe bırakan bir düzen.
 
-Web, Android telefon ve Android TV arayüzlerini tasarladım. Android’de oynatıcıyı **Media3 ve ExoPlayer** ile geliştirdim. Oda üyeliğini ve film oylamasını **PostgreSQL** üzerinde modelledim. Sesli görüşme ve ekran paylaşımı için **WebRTC** kullandım.
+Web’de dikey yan menü korunurken TV’de kumandaya uygun yatay gezinme, telefonda dokunmaya uygun alt menü kullanılıyor. **MAG Search 0.1.6** ile tarayıcıdaki uyumlu bir video kaynağını kullanıcının seçimiyle MAG TV’ye aktarmak veya katalogda arama başlatmak mümkün.
 
-[**Ekranlar ve teknik kararlar**](projects/mag-tv/README.md) · [Web uygulamasını aç](https://magtvnova.vercel.app/) · [Film oylaması](projects/mag-tv/assets/web/voting.webp) · [Android TV](projects/mag-tv/assets/tv/series.webp)
+Android oynatıcıda **Media3 ve ExoPlayer**, oda üyeliği ve oylamada **PostgreSQL**, sesli görüşme ve ekran paylaşımında **WebRTC** kullandım.
+
+[**Yeni ekranlar ve teknik kararlar**](projects/mag-tv/README.md) · [Web uygulamasını aç](https://firstatkoru.vercel.app/) · [NOVA SHARE](projects/mag-tv/assets/v4.1.2/web-nova-share.webp) · [Android TV](projects/mag-tv/assets/v4.1.2/android-tv-home.webp) · [Android telefon](projects/mag-tv/assets/v4.1.2/android-mobile-home.webp)
 
 ## Diğer projeler
 

@@ -1,57 +1,75 @@
 [← Mehmet Ali Güven](../../README.en.md) · [Türkçe](README.md) · **English**
 
-# MAG TV and NOVA SHARE
+# MAG TV · NOVA SHARE
 
-**Web 3.9 · Android and Android TV 3.9.6** &nbsp; [Open the web app](https://magtvnova.vercel.app/)
+**Web 4.1.2 · Android and Android TV 4.1.2 · MAG Search 0.1.6** &nbsp; [Open the web app](https://firstatkoru.vercel.app/)
 
-MAG TV lets viewers discover films and series, open live channels and track watched episodes. I built **NOVA SHARE** so friends can suggest films, vote on what to watch and talk during playback.
+I brought film and series discovery, live TV, episode tracking and shared viewing together in MAG TV. **Version 4.1.2 puts content, transparency and visual harmony first.** Rather than dark opaque panels, I used clear glass surfaces that let background light show through, subtle edge highlights, balanced spacing and restrained blue tones.
 
-![Film suggestions, voting controls and room chat in NOVA SHARE](assets/web/voting.webp)
+![MAG TV Web 4.1.2: vertical navigation, translucent controls and sample film catalogue](assets/v4.1.2/web-home.webp)
 
-*I captured the web and Android WebView interfaces in a browser using a sample catalogue, messages, shared image and participants.*
+*The screenshots were captured from the actual compiled Web 4.1.2 interface and packaged Android 4.1.2 WebView interface running in a browser. Catalogue entries, media sources, chat and participants use demonstration data. These are not photographs of physical Android TV hardware or evidence of live third-party playback.*
 
-## Choosing a film together
+## Crystal Glass · One visual language across screens
 
-The host can let anyone with a link join directly or review each request. When someone changes their mind about a film, the new vote replaces their previous choice. Repeated clicks count as one vote.
+I kept the web's vertical sidebar. Search, content cards, settings, dialogs, player controls and NOVA SHARE panels share the same glass material. I reduced visual weight while retaining text contrast and readable selection states. I separated the treatment from the video itself, using static gradients and limiting expensive live blur.
 
-I checked membership in PostgreSQL functions and used a unique key with `ON CONFLICT` to keep one vote per participant and film in a round. Supabase Realtime notifies devices when voting or playback state changes.
+| Search | Settings |
+| :---: | :---: |
+| [![Updated web search dialog](assets/v4.1.2/web-search.webp)](assets/v4.1.2/web-search.webp) | [![Updated web settings](assets/v4.1.2/web-settings.webp)](assets/v4.1.2/web-settings.webp) |
 
-[Room access options](assets/web/access.webp) · [Participants and individual volume controls](assets/web/participants.webp) · [Video fit and picture-in-picture settings](assets/web/room-settings.webp)
+## NOVA SHARE · One screen, the same moment
 
-## When a connection slows down
+![NOVA SHARE 4.1.2: cinema waiting screen, chat and call controls](assets/v4.1.2/web-nova-share.webp)
 
-I calculate each viewer’s target timestamp from the position, server time and playback state shared by the room. To avoid constantly skipping through the film, I gave the web player three rules.
+I brought room chat, individual volume controls and screen-sharing states together in a clean, translucent interface. The host can approve participants, manage screen-sharing permissions and stop sharing. WebRTC carries voice and screen sharing; Cloudflare TURN relays media when needed.
 
-| Time difference during playback | Automatic correction |
-| --- | --- |
-| Under 150 ms | Keep normal speed. |
-| 150 ms to 1.5 seconds | Speed up to 1.035× when behind or slow down to 0.965× when ahead. |
-| Over 1.5 seconds | Seek when the target scene is buffered and the cooldown has elapsed. |
+Viewers can also propose films and vote together. I check membership in PostgreSQL functions and use a unique key with `ON CONFLICT` to keep one vote per participant and film. Supabase Realtime distributes room changes to connected devices.
 
-I handle explicit host seeks separately. While a viewer is buffering, repeated updates from the room no longer restart the same download.
+## Android TV · Designed for the big screen
 
-![Shared screen beside the chat panel with call controls below in Web 3.9](assets/web/nova-share.webp)
+![Android TV 4.1.2: horizontal remote-friendly navigation, wide film artwork and translucent content cards](assets/v4.1.2/android-tv-home.webp)
 
-I suspend film synchronisation while someone shares their screen. Voice and screen sharing use WebRTC. Cloudflare TURN relays media when the devices cannot connect directly.
+I retained directional-key-friendly horizontal navigation and removed the duplicate side panel, giving the film artwork more space. The focus outline and active menu state make it clear which item will open when the viewer presses OK.
 
-## Touch controls and TV navigation
+![Android TV 4.1.2: series catalogue and remote focus](assets/v4.1.2/android-tv-series.webp)
 
-On phones, the bottom navigation connects the home screen, live channels and episode tracking. Each tracked series shows how many episodes the viewer has watched.
+## Android phones · The same harmony, touch-friendly controls
 
-| Home | Live TV | Episode tracking |
+| Home | Live TV | MAG Search 0.1.6 · Browser extension |
 | :---: | :---: | :---: |
-| [![Mobile home screen and film suggestion](assets/mobile/home.webp)](assets/mobile/home.webp) | [![Channel search and categories](assets/mobile/live.webp)](assets/mobile/live.webp) | [![Watched episodes and series controls](assets/mobile/tracking.webp)](assets/mobile/tracking.webp) |
+| [![Android mobile home](assets/v4.1.2/android-mobile-home.webp)](assets/v4.1.2/android-mobile-home.webp) | [![Android live TV](assets/v4.1.2/android-mobile-live.webp)](assets/v4.1.2/android-mobile-live.webp) | [![MAG Search extension with a compatible source and language labels](assets/v4.1.2/mag-search-extension.webp)](assets/v4.1.2/mag-search-extension.webp) |
 
-On TV, directional keys move focus between cards. The sidebar shows the current section, while a blue outline identifies the series that will open when the viewer presses OK.
+On phones, film artwork, touch controls and the bottom navigation maintain the same visual language. The Android player distinguishes Turkish and English audio and subtitle information supplied by sources, and positions subtitles farther above the bottom of the screen. Unverified language metadata is not presented as a confirmed label.
 
-![Android TV series catalogue with remote focus on the fourth card](assets/tv/series.webp)
+**MAG Search 0.1.6** lets users explicitly initiate transfer of a compatible video from the selected HTTPS tab or send a film or series title to the MAG TV catalogue. Search uses a short debounce, shared in-flight requests, a bounded cache and duplicate removal. Playback is not guaranteed for session-bound, protected or unsupported sources.
 
-## Android image processing and tests
+## Engineering approach
 
-I connected the catalogue to the native player using WebView and Java 17. I used Media3/ExoPlayer for playback, Kotlin for audio processing, and C++ and GLSL for image filters.
+- Android: Java 17, Kotlin, WebView and Media3/ExoPlayer; C++ and GLSL for image processing.
+- Web: JavaScript, Vite, HLS playback, accessible and responsive CSS.
+- Shared viewing: PostgreSQL, Supabase Realtime, WebRTC and TURN.
+- Synchronisation: temporary playback-speed correction for small gaps, seeking after the target scene buffers for larger gaps.
+- Performance: glass styling is separated from video decoding and image processing; expensive live blur is limited on TV.
 
-For the Balanced profile on phones, I kept FSRCNNX 16 and removed four additional filter passes. In a 720p to 1080p example on Android 3.9.6, the rendering plan went from **12 passes to 8**. Estimated intermediate texture memory fell from **111 MiB to 84 MiB**. These figures come from the rendering plan. Frame rate and actual memory use still require measurements on a physical device.
+The previous 3.9.6 Balanced image-processing effort reduced a 720p-to-1080p rendering plan from 12 to 8 passes. Estimated intermediate texture memory fell from 111 MiB to 84 MiB. These are rendering-plan estimates, not measured frame-rate or memory results on physical hardware.
 
-**Test coverage** · The 3.9.6 release report records 245 passing Android/Robolectric tests. On the web, I used Node.js tests to check recovery after buffering, joining a paused film and returning to playback after a vote.
+## 4.1.2 verification
+
+| Area | Local result |
+| --- | --- |
+| Web | 193 unit tests passed; production build succeeded. |
+| Web browser | Catalogue, mobile layouts, playback controls, room permissions, focus and search handoff scenarios checked. |
+| Android | 137 Python tests passed; hybrid/JVM and JavaScript checks also ran. |
+| Android interface | Phone and TV catalogue checks at 360×800, 390×844, 960×540, 1280×720 and 1920×1080. |
+
+Physical-device performance and individual third-party sources require separate verification.
+
+<details>
+<summary>Previous version archive · 3.9 / 3.9.6</summary>
+
+[Film voting](assets/web/voting.webp) · [Room access](assets/web/access.webp) · [Participants](assets/web/participants.webp) · [Room settings](assets/web/room-settings.webp) · [Previous TV series layout](assets/tv/series.webp)
+
+</details>
 
 [Back to the portfolio](../../README.en.md)

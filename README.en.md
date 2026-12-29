@@ -6,17 +6,19 @@ I build web and Android applications and study information security in an associ
 
 [**MAG TV screenshots**](projects/mag-tv/README.en.md) · [TekHak source](projects/tekhak/README.en.md) · [Blade Agent AI demo](https://youtu.be/IeyiYTnG1k8) · [Client websites](https://maguven.shop/tr/canli-siteler/)
 
-## MAG TV · Watching together
+## MAG TV · A new face for watching together
 
-[![Screen sharing, room chat and call controls in MAG TV Web 3.9](projects/mag-tv/assets/web/nova-share.webp)](projects/mag-tv/README.en.md)
+[![MAG TV Web 4.1.2 — Crystal Glass catalogue and vertical navigation](projects/mag-tv/assets/v4.1.2/web-home.webp)](projects/mag-tv/README.en.md)
 
-*NOVA SHARE · Web 3.9 · Screen sharing and chat with sample participants.*
+*MAG TV Web 4.1.2 · NOVA Crystal Glass · Actual application interface, sample catalogue.*
 
-With **NOVA SHARE**, friends can vote on a film and watch it together. When one viewer falls behind, the web player briefly adjusts playback speed to close small gaps. For larger gaps, it waits until the target scene is buffered before automatically seeking to it.
+I built **NOVA SHARE** to choose films with friends, watch in sync, chat and share a screen. In version 4.1.2 for web, Android phones and Android TV, I revisited the visual language: clearer glass layers, subtle highlights, simpler controls and a layout that gives the content room to breathe.
 
-I designed the web, Android phone and Android TV interfaces and built the Android player with **Media3 and ExoPlayer**. I modelled room membership and film voting in **PostgreSQL** and used **WebRTC** for voice calls and screen sharing.
+The web keeps its vertical sidebar, Android TV uses remote-friendly horizontal navigation, and phones use a touch-friendly bottom bar. **MAG Search 0.1.6** lets users explicitly transfer a compatible video source from a browser tab to MAG TV or start a catalogue search.
 
-[**Screenshots and engineering decisions**](projects/mag-tv/README.en.md) · [Open the web app](https://magtvnova.vercel.app/) · [Film voting](projects/mag-tv/assets/web/voting.webp) · [Android TV](projects/mag-tv/assets/tv/series.webp)
+I used **Media3 and ExoPlayer** for the Android player, **PostgreSQL** for room membership and voting, and **WebRTC** for voice and screen sharing.
+
+[**New screens and engineering decisions**](projects/mag-tv/README.en.md) · [Open the web app](https://firstatkoru.vercel.app/) · [NOVA SHARE](projects/mag-tv/assets/v4.1.2/web-nova-share.webp) · [Android TV](projects/mag-tv/assets/v4.1.2/android-tv-home.webp) · [Android phone](projects/mag-tv/assets/v4.1.2/android-mobile-home.webp)
 
 ## More projects
 

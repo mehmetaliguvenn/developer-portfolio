@@ -1,57 +1,75 @@
 [← Mehmet Ali Güven](../../README.md) · **Türkçe** · [English](README.en.md)
 
-# MAG TV ve NOVA SHARE
+# MAG TV · NOVA SHARE
 
-**Web 3.9 · Android ve Android TV 3.9.6** &nbsp; [Web uygulamasını aç](https://magtvnova.vercel.app/)
+**Web 4.1.2 · Android ve Android TV 4.1.2 · MAG Search 0.1.6** &nbsp; [Web uygulamasını aç](https://firstatkoru.vercel.app/)
 
-MAG TV’de kullanıcılar film ve dizi keşfedebiliyor, canlı kanalları açabiliyor ve izledikleri bölümleri takip edebiliyor. Birlikte izlemek isteyenler için **NOVA SHARE**’i geliştirdim. Odaya katılanlar film önerebiliyor, oy verebiliyor ve izlerken konuşabiliyor.
+MAG TV’de film ve dizi keşfi, canlı TV, bölüm takibi ve birlikte izleme deneyimini tek bir arayüzde birleştirdim. **4.1.2 ile tasarımın merkezine içerik, saydamlık ve görsel ahengi aldım.** Koyu, opak kutular yerine arka planın ışığını geçiren berrak cam yüzeyler; ince kenar vurguları, dengeli boşluklar ve sakin mavi tonlar kullandım.
 
-![NOVA SHARE’de film adayları, oy seçenekleri ve oda sohbeti](assets/web/voting.webp)
+![MAG TV Web 4.1.2: dikey menü, saydam cam kontrolleri ve örnek film kataloğu](assets/v4.1.2/web-home.webp)
 
-*Görüntüleri uygulamanın web ve Android WebView arayüzlerini tarayıcıda çalıştırarak aldım. Katalog, sohbet, paylaşılan görüntü ve katılımcılar örnek verilerle gösteriliyor.*
+*Görüntüler, Web 4.1.2’nin gerçek derlenmiş arayüzü ve Android 4.1.2’nin paketlenmiş WebView arayüzü tarayıcıda çalıştırılarak alındı. Katalog, kaynaklar, sohbet ve katılımcılar gösterim verileridir. Bunlar fiziksel Android TV’den çekilmiş fotoğraflar veya canlı yayın kanıtı değildir.*
 
-## Birlikte film seçmek
+## Crystal Glass · Ekranlar arasında tek tasarım dili
 
-Oda sahibi, bağlantıyı açan kişilerin doğrudan katılmasına izin verebiliyor veya her katılım isteğini ayrı ayrı onaylayabiliyor. Bir katılımcı aynı film için fikrini değiştirirse önceki oyunu güncelliyorum. Böylece oy toplamı kişinin düğmeye kaç kez bastığına bağlı kalmıyor.
+Web’de dikey yan menüyü korudum. Arama, içerik kartları, ayarlar, diyaloglar, oynatıcı kontrolleri ve NOVA SHARE panelleri aynı cam malzemeyi kullanıyor. Görsel ağırlığı azaltırken metin kontrastını ve seçili durumların okunabilirliğini korudum. Videonun kendisini karartmadan, yüksek maliyetli canlı bulanıklığı sınırlayan statik geçişler ve düşük maliyetli yüzeyler tercih ettim.
 
-Üyelik denetimini PostgreSQL fonksiyonlarında yaptım. Her katılımcı ve film çifti için tek oy kaydı tutmak üzere benzersiz anahtar ve `ON CONFLICT` kullandım. Oylama ve oynatma durumundaki değişiklikleri Supabase Realtime üzerinden odadaki cihazlara ilettim.
+| Arama | Ayarlar |
+| :---: | :---: |
+| [![Yeni Web arama penceresi](assets/v4.1.2/web-search.webp)](assets/v4.1.2/web-search.webp) | [![Yeni Web ayar ekranı](assets/v4.1.2/web-settings.webp)](assets/v4.1.2/web-settings.webp) |
 
-[Odaya katılım seçenekleri](assets/web/access.webp) · [Katılımcılar ve kişiye özel ses düzeyleri](assets/web/participants.webp) · [Görüntü boyutu ve küçük pencere ayarları](assets/web/room-settings.webp)
+## NOVA SHARE · Bir ekran, aynı an
 
-## Bağlantı yavaşladığında
+![NOVA SHARE 4.1.2: sinema bekleme ekranı, sohbet ve görüşme kontrolleri](assets/v4.1.2/web-nova-share.webp)
 
-Ortak oynatıcıda sunucunun bildirdiği konumu, zaman damgasını ve oynatma durumunu kullanarak izleyicinin hangi saniyede olması gerektiğini hesaplıyorum. Web oynatıcısında her güncellemede ileri geri atlamayı önlemek için üç kural uyguladım.
+Oda içindeki sohbeti, kişiye özel ses kontrollerini ve ekran paylaşımı durumlarını sade, saydam panellerle bir araya getirdim. Oda sahibi katılımı onaylayabiliyor, ekran paylaşımı izinlerini yönetebiliyor ve paylaşımı durdurabiliyor. WebRTC ile ses ve ekran paylaşımı, Cloudflare TURN ile gerektiğinde medya aktarımı için röle bağlantısı sağlanıyor.
 
-| Oynatma sırasında zaman farkı | Otomatik düzeltme |
-| --- | --- |
-| 150 ms’den az | Normal hız korunuyor. |
-| 150 ms ile 1,5 saniye arası | Geride kalan oynatıcı 1,035× hıza çıkıyor, öndeki 0,965× hıza iniyor. |
-| 1,5 saniyeden fazla | Hedef sahne yüklendiğinde ve bekleme süresi dolduğunda oynatıcı ilgili konuma geçebiliyor. |
+Birlikte film seçiminde kullanıcılar öneride bulunup oy verebiliyor. Üyeliği PostgreSQL fonksiyonlarıyla denetledim; her katılımcı ve film çifti için tek bir oy kaydı tutmak üzere benzersiz anahtar ve `ON CONFLICT` kullandım. Supabase Realtime ile değişiklikleri odadaki cihazlara ilettim.
 
-Oda sahibinin ileri veya geri sarma komutunu ayrı işledim. Bağlantı yavaşladığında tekrarlanan durum bildirimleri aynı videonun yeniden yüklenmesine yol açmıyor.
+## Android TV · Büyük ekran için yeniden düzenlenen arayüz
 
-![Web 3.9’da paylaşılan ekranın yanında sohbet ve altında görüşme kontrolleri](assets/web/nova-share.webp)
+![Android TV 4.1.2: yatay kumanda dostu gezinme, geniş film kapağı ve saydam içerik kartları](assets/v4.1.2/android-tv-home.webp)
 
-Ekran paylaşımı başlayınca ortak filmin zaman çizelgesini eşitlemeye ara veriyorum. Ses ve görüntü aktarımı için WebRTC kullandım. Cihazlar doğrudan bağlanamazsa medya trafiği Cloudflare TURN üzerinden geçiyor.
+TV’de kumandanın yön tuşlarıyla erişilebilen yatay gezinmeyi korudum, yinelenen yan paneli kaldırdım. Film görseline daha geniş alan bıraktım. Seçili kartın odak çerçevesi ve ana menünün aktif durumu, kumandayla hangi öğenin açılacağını gösteriyor.
 
-## Telefonda dokunma, TV’de yön tuşları
+![Android TV 4.1.2: diziler ve kumanda odağı](assets/v4.1.2/android-tv-series.webp)
 
-Telefonda ana sayfa, canlı kanallar ve bölüm takibi arasında alt menüyle geçiş yapılabiliyor. Kullanıcı izlediği bölüm sayısını dizi kartında görebiliyor.
+## Android telefon · Aynı ahenk, dokunmaya uygun düzen
 
-| Ana sayfa | Canlı TV | Dizi takibi |
+| Ana sayfa | Canlı TV | MAG Search 0.1.6 · Tarayıcı eklentisi |
 | :---: | :---: | :---: |
-| [![Mobil ana sayfa ve film önerisi](assets/mobile/home.webp)](assets/mobile/home.webp) | [![Canlı kanal araması ve kategoriler](assets/mobile/live.webp)](assets/mobile/live.webp) | [![İzlenen bölüm sayıları ve bölüm seçimi](assets/mobile/tracking.webp)](assets/mobile/tracking.webp) |
+| [![Android mobil ana sayfa](assets/v4.1.2/android-mobile-home.webp)](assets/v4.1.2/android-mobile-home.webp) | [![Android canlı TV](assets/v4.1.2/android-mobile-live.webp)](assets/v4.1.2/android-mobile-live.webp) | [![MAG Search eklentisi, uyumlu kaynak ve dil etiketleri](assets/v4.1.2/mag-search-extension.webp)](assets/v4.1.2/mag-search-extension.webp) |
 
-TV’de kumandanın yön tuşları kartlar arasında odağı taşıyor. Sol menü hangi bölümün açık olduğunu, mavi çerçeve ise OK tuşuna basınca hangi dizinin açılacağını gösteriyor.
+Mobilde içerik görseli, dokunmaya uygun kontroller ve alt menü aynı görsel dili sürdürüyor. Android oynatıcıda kaynakların sağladığı Türkçe/İngilizce ses ve altyazı bilgilerini ayırt etmeyi, altyazıyı ekranın alt sınırından daha okunabilir bir konuma taşımayı hedefledim. Dil bilgisi doğrulanmadığında kesin bir etiket oluşturulmuyor.
 
-![Android TV’de Diziler menüsü açık ve dördüncü kart kumandayla seçili](assets/tv/series.webp)
+**MAG Search 0.1.6** ile kullanıcı, seçili HTTPS sekmesinde uyumlu video aktarımını açıkça başlatabiliyor veya film/dizi adını MAG TV kataloğuna taşıyabiliyor. Aramada kısa gecikme, tekrar eden istekleri birleştirme, sınırlı önbellek ve yinelenen sonuçları temizleme kullandım. Oturum gerektiren, korumalı veya uyumsuz tüm kaynakların oynatılacağı garanti edilmez.
 
-## Android’de görüntü işleme ve testler
+## Teknik yaklaşım
 
-Katalog ile yerel oynatıcı arasındaki bağlantıyı WebView ve Java 17 ile kurdum. Video için Media3/ExoPlayer, ses işleme için Kotlin, görüntü filtreleri için C++ ve GLSL kullandım.
+- Android: Java 17, Kotlin, WebView ve Media3/ExoPlayer; görüntü işleme için C++ ve GLSL.
+- Web: JavaScript, Vite, HLS oynatma, erişilebilir ve duyarlı CSS.
+- Birlikte izleme: PostgreSQL, Supabase Realtime, WebRTC ve TURN.
+- Oynatma senkronizasyonu: küçük zaman farklarında geçici hız düzeltmesi, büyük farklarda hedef sahnenin yüklenmesini bekleyen konum düzeltmesi.
+- Performans: katmanlı cam tasarımını video çözme ve görüntü işleme hattından ayrı tuttum; TV’de canlı bulanıklığın maliyetini sınırladım.
 
-Telefonda Dengeli modda FSRCNNX 16’yı koruyup dört ek filtre geçişini kaldırdım. Android 3.9.6’da 720p’den 1080p’ye ölçekleme örneğinde **12 yerine 8 geçiş** gerekiyor. Ara dokular için hesaplanan bellek ihtiyacı **111 MiB’den 84 MiB’ye** indi. Bu değerler çizim planından hesaplandı. Fiziksel cihazda kare hızı ve bellek kullanımı ayrıca ölçülmeli.
+Önceki 3.9.6 sürümündeki Dengeli görüntü işleme profili çalışmasında, 720p’den 1080p’ye ölçekleme için çizim planı 12 yerine 8 geçiş öngörüyor; hesaplanan ara doku belleği 111 MiB’den 84 MiB’ye iniyordu. Bunlar planlama değerleridir, fiziksel cihazda ölçülmüş kare hızı veya bellek sonuçları değildir.
 
-**Test kapsamı** · 3.9.6 sürüm raporunda 245 Android/Robolectric testi geçti. Web’de takılma sonrasında eşitlemeyi, duraklatılmış filme katılmayı ve oylama bittiğinde oynatıcıya dönüşü Node.js testleriyle kontrol ettim.
+## 4.1.2 doğrulama
+
+| Alan | Yerel sonuç |
+| --- | --- |
+| Web | 193 birim testi geçti; derleme başarılı. |
+| Web tarayıcı | Katalog, mobil görünüm, senkron oynatma kontrolleri, oda izinleri, odak ve arama aktarımı senaryoları kontrol edildi. |
+| Android | 137 Python testi geçti; hibrit/JVM ve JavaScript kontrol senaryoları da çalıştırıldı. |
+| Android arayüz | Telefon ve TV için 360×800, 390×844, 960×540, 1280×720 ve 1920×1080 katalog kontrolleri gerçekleştirildi. |
+
+Fiziksel cihaz performansı ve tüm üçüncü taraf kaynakları ayrı doğrulama gerektirir.
+
+<details>
+<summary>Önceki sürüm arşivi · 3.9 / 3.9.6</summary>
+
+[Film oylaması](assets/web/voting.webp) · [Odaya erişim](assets/web/access.webp) · [Katılımcılar](assets/web/participants.webp) · [Oda ayarları](assets/web/room-settings.webp) · [Eski TV diziler görünümü](assets/tv/series.webp)
+
+</details>
 
 [Portföye dön](../../README.md)
