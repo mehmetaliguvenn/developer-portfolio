@@ -16,11 +16,19 @@ MAG TV’de film ve dizi keşfini, canlı TV’yi, izleme takibini ve arkadaşla
 - Sesli açılış videosu, atlama seçeneği ve tarayıcı otomatik oynatma kısıtladığında açıkça sesli başlatma seçeneği.
 - Uyumlu medya kaynağı seçimi ve oynatıcıya aktarımında kaynak bilgileri korunuyor; geç gelen yanıtların yeni seçimi ezmesi engelleniyor.
 
-| Telefon tarayıcısı |
-| :---: |
-| [![Web 4.2.0 mobil yerleşim](assets/v4.2/web-mobile.webp)](assets/v4.2/web-mobile.webp) |
+### NOVA SHARE · Web odası
 
-Web görüntüleri, son 4.2.0 GitHub Actions arayüz çalışmasından alınmıştır; katalog gösterim verisidir.
+![MAG TV Web 4.2.0 NOVA SHARE: ekran paylaşımı, sinema bekleme ekranı ve oda sohbeti](assets/v4.2/web-nova-share.webp)
+
+![MAG TV Web 4.2.0 NOVA SHARE: ortak oynatıcı, oynatma kontrolleri ve sohbet](assets/v4.2/web-nova-playback.webp)
+
+### Web · Telefon tarayıcısı
+
+| Ana sayfa | Ayarlar | Dizi takibim |
+| :---: | :---: | :---: |
+| [![MAG TV 4.2.0 mobil web ana sayfası](assets/v4.2/web-mobile.webp)](assets/v4.2/web-mobile.webp) | [![MAG TV 4.2.0 mobil web ayarları](assets/v4.2/web-mobile-settings.webp)](assets/v4.2/web-mobile-settings.webp) | [![MAG TV 4.2.0 mobil web dizi takibi](assets/v4.2/web-mobile-tracking.webp)](assets/v4.2/web-mobile-tracking.webp) |
+
+Web alanındaki altı görüntü, geliştiricinin 29 Aralık 2026 tarihinde paylaştığı gerçek masaüstü ve telefon tarayıcısı ekran görüntüleridir. Telefon tarayıcısı görünümü, aşağıdaki Android APK arayüzünden ayrıdır. Ekran görüntüleri tek başına tüm oynatma kaynaklarının, oda özelliklerinin veya cihaz performansının doğrulandığı anlamına gelmez.
 
 ## Android TV 4.2 · NOVA Alignment & Motion
 

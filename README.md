@@ -20,7 +20,7 @@ Web’de tam ekran oynatıcı kontrolleri boşta otomatik gizleniyor ve fare har
 
 **Media3 / ExoPlayer · Java ve Kotlin · JavaScript / Vite · WebRTC · PostgreSQL / Supabase**
 
-[**4.2 ekranları ve sürüm değişiklikleri**](projects/mag-tv/README.md) · [Web uygulamasını aç](https://firstatkoru.vercel.app/) · [Android telefon](projects/mag-tv/assets/v4.2/android-mobile-home.webp) · [Android TV diziler](projects/mag-tv/assets/v4.2/android-tv-series.webp)
+[**4.2 ekranları ve sürüm değişiklikleri**](projects/mag-tv/README.md) · [Web uygulamasını aç](https://firstatkoru.vercel.app/) · [NOVA SHARE odası](projects/mag-tv/assets/v4.2/web-nova-share.webp) · [Telefon tarayıcısı](projects/mag-tv/assets/v4.2/web-mobile.webp) · [Android telefon](projects/mag-tv/assets/v4.2/android-mobile-home.webp) · [Android TV diziler](projects/mag-tv/assets/v4.2/android-tv-series.webp)
 
 ## Diğer projeler
 

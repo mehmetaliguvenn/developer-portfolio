@@ -16,11 +16,19 @@ MAG TV combines film and series discovery, live TV, viewing progress and shared 
 - Audible opening video, a skip option and an explicit start-with-sound control when autoplay is restricted by the browser.
 - Compatible media-source metadata is retained when handing the selection to the player; late responses cannot overwrite newer selections.
 
-| Mobile browser |
-| :---: |
-| [![Web 4.2.0 responsive mobile layout](assets/v4.2/web-mobile.webp)](assets/v4.2/web-mobile.webp) |
+### NOVA SHARE · Web room
 
-The web screenshots come from the latest 4.2.0 GitHub Actions interface run, using demonstration catalogue data.
+![MAG TV Web 4.2.0 NOVA SHARE: screen sharing, cinema waiting view and room chat](assets/v4.2/web-nova-share.webp)
+
+![MAG TV Web 4.2.0 NOVA SHARE: shared player, playback controls and room chat](assets/v4.2/web-nova-playback.webp)
+
+### Web · Mobile browser
+
+| Home | Settings | Series tracking |
+| :---: | :---: | :---: |
+| [![MAG TV 4.2.0 mobile web home](assets/v4.2/web-mobile.webp)](assets/v4.2/web-mobile.webp) | [![MAG TV 4.2.0 mobile web settings](assets/v4.2/web-mobile-settings.webp)](assets/v4.2/web-mobile-settings.webp) | [![MAG TV 4.2.0 mobile web series tracking](assets/v4.2/web-mobile-tracking.webp)](assets/v4.2/web-mobile-tracking.webp) |
+
+These six web images are real desktop and phone-browser screenshots shared by the developer on 29 December 2026. The phone browser is distinct from the Android APK interface documented below. Screenshots alone do not verify every playback source, room feature or physical-device performance.
 
 ## Android TV 4.2 · NOVA Alignment & Motion
 

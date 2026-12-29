@@ -20,7 +20,7 @@ On the web, fullscreen controls automatically hide while idle and reappear on po
 
 **Media3 / ExoPlayer · Java and Kotlin · JavaScript / Vite · WebRTC · PostgreSQL / Supabase**
 
-[**4.2 screenshots and release changes**](projects/mag-tv/README.en.md) · [Open the web app](https://firstatkoru.vercel.app/) · [Android phone](projects/mag-tv/assets/v4.2/android-mobile-home.webp) · [Android TV series](projects/mag-tv/assets/v4.2/android-tv-series.webp)
+[**4.2 screenshots and release changes**](projects/mag-tv/README.en.md) · [Open the web app](https://firstatkoru.vercel.app/) · [NOVA SHARE room](projects/mag-tv/assets/v4.2/web-nova-share.webp) · [Mobile browser](projects/mag-tv/assets/v4.2/web-mobile.webp) · [Android phone](projects/mag-tv/assets/v4.2/android-mobile-home.webp) · [Android TV series](projects/mag-tv/assets/v4.2/android-tv-series.webp)
 
 ## More projects
 
